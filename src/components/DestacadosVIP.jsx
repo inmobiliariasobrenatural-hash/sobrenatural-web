@@ -1,4 +1,4 @@
-import { useMemo, useState, useEffect, useCallback } from 'react'
+import { useMemo, useState, useEffect, useCallback, useRef } from 'react'
 import { propertyUrl } from '../utils/slugify.js'
 import { specIcon } from '../utils/specIcons.jsx'
 import { subscribeFavorites, toggleFavorite } from '../services/favoritesService.js'
@@ -34,6 +34,15 @@ export default function DestacadosVIP({ userListings = [], setPage, user = null,
     setTimeout(() => setFavToast(''), 2500)
   }, [user, favorites, onNeedLogin])
 
+  const trackRef = useRef(null)
+  const scroll = (dir) => {
+    if (!trackRef.current) return
+    const card = trackRef.current.querySelector('.vip-card')
+    const gap = 20
+    const step = card ? card.offsetWidth + gap : 340
+    trackRef.current.scrollBy({ left: dir * step, behavior: 'smooth' })
+  }
+
   if (vipItems.length === 0) return null
 
   return (
@@ -50,7 +59,9 @@ export default function DestacadosVIP({ userListings = [], setPage, user = null,
           </div>
           <button className="link-arrow" onClick={() => setPage && setPage('buy')}>Ver todas</button>
         </div>
-        <div className="vip-grid">
+        <div className="vip-carousel-wrapper">
+          <button className="vip-carousel-btn vip-carousel-btn--prev" onClick={() => scroll(-1)} aria-label="Anterior">‹</button>
+          <div className="vip-carousel-track" ref={trackRef}>
           {vipItems.map(p => {
             const isFav = favorites.includes(String(p.id))
             return (
@@ -80,6 +91,8 @@ export default function DestacadosVIP({ userListings = [], setPage, user = null,
               </a>
             )
           })}
+          </div>
+          <button className="vip-carousel-btn vip-carousel-btn--next" onClick={() => scroll(1)} aria-label="Siguiente">›</button>
         </div>
       </div>
     </section>

@@ -1,8 +1,266 @@
 // Auto-generado desde la API de Wasi — NO EDITAR MANUALMENTE
-// Generado: 2026-08-12T20:46:58.932Z
-// 647 listados (de 626 inmuebles en Wasi)
+// Generado: 2026-08-13T22:08:39.171Z
+// 649 listados (de 628 inmuebles en Wasi)
 
 export const wasiListings = [
+  {
+    "id": "wasi-10275931-venta",
+    "codigo": "10275931",
+    "operation": "venta",
+    "negocio": "venta",
+    "type": "Casa",
+    "title": "Venta Casa Familiar Sector Postobon",
+    "zone": "Santa Marta",
+    "city": "Santa Marta",
+    "price": "$299.000.000",
+    "priceValue": 299000000,
+    "currency": "COP",
+    "tag": "En venta",
+    "tagClass": "",
+    "image": "https://images.wasi.co/inmuebles/_venta_casa_familiar_sector_pos_1786588274-0243_1366.jpg",
+    "photos": [
+      "https://images.wasi.co/inmuebles/_venta_casa_familiar_sector_pos_1786588274-0243_1366.jpg"
+    ],
+    "specs": [
+      {
+        "value": "3",
+        "label": "alcobas"
+      },
+      {
+        "value": "1",
+        "label": "garaje"
+      },
+      {
+        "value": "2",
+        "label": "baños"
+      },
+      {
+        "value": "94",
+        "label": "m²"
+      }
+    ],
+    "estrato": "4",
+    "habitaciones": 3,
+    "banos": 2,
+    "garajes": 1,
+    "area": 94,
+    "descripcion": "<p>&iquest;Buscas la casa perfecta para ti y tu familia? &iexcl;La hemos encontrado para ti! Presentamos esta hermosa casa en venta ubicada en el coraz&oacute;n de la ciudad de Santa Marta, con modernas y amplias &aacute;reas para todos los gustos. Con una ubicaci&oacute;n estrat&eacute;gica en Postob&oacute;n, esta propiedad cuenta con un &aacute;rea de terreno de 94.0m2, y un &aacute;rea construida y privada de 94.0m2 cada una. &iexcl;Espacio m&aacute;s que suficiente para vivir c&oacute;modamente! La casa cuenta con 3 acogedoras alcobas, perfectas para el descanso de toda la familia. Adem&aacute;s, se destacan sus 2 ba&ntilde;os, uno de ellos en la habitaci&oacute;n principal, para mayor comodidad. Tambi&eacute;n podemos encontrar una biblioteca/estudio, ideal para trabajar o estudiar desde casa. Sus caracter&iacute;sticas internas incluyen ba&ntilde;o auxiliar, cl&oacute;sets en las habitaciones, balc&oacute;n para disfrutar del aire fresco y la vista panor&aacute;mica, as&iacute; como servicios de electricidad y gas domiciliario. Tambi&eacute;n cuenta con una zona de lavander&iacute;a para facilitarte las tareas del hogar. Al salir de la propiedad, encontrar&aacute;s un acceso pavimentado que te llevar&aacute; r&aacute;pidamente a la zona urbana, donde podr&aacute;s disfrutar de una amplia oferta comercial y de ocio. A pocos pasos podr&aacute;s encontrar parques y zonas verdes, ideales para realizar actividades al aire libre en familia. &iexcl;Y eso no es todo! &iexcl;Disfruta de una incre&iacute;ble terraza para reuniones y BBQs con tus seres queridos en cualquier momento que desees!</p>",
+    "descripcionPlana": "¿Buscas la casa perfecta para ti y tu familia? ¡La hemos encontrado para ti! Presentamos esta hermosa casa en venta ubicada en el corazón de la ciudad de Santa Marta, con modernas y amplias áreas para todos los gustos. Con una ubicación estratégica en Postobón, esta propiedad cuenta con un área de terreno de 94.0m2, y un área construida y privada de 94.0m2 cada una. ¡Espacio más que suficiente para vivir cómodamente! La casa cuenta con 3 acogedoras alcobas, perfectas para el descanso de toda la familia. Además, se destacan sus 2 baños, uno de ellos en la habitación principal, para mayor comodidad. También podemos encontrar una biblioteca/estudio, ideal para trabajar o estudiar desde casa. Sus características internas incluyen baño auxiliar, clósets en las habitaciones, balcón para disfrutar del aire fresco y la vista panorámica, así como servicios de electricidad y gas domiciliario. También cuenta con una zona de lavandería para facilitarte las tareas del hogar. Al salir de la propiedad, encontrarás un acceso pavimentado que te llevará rápidamente a la zona urbana, donde podrás disfrutar de una amplia oferta comercial y de ocio. A pocos pasos podrás encontrar parques y zonas verdes, ideales para realizar actividades al aire libre en familia. ¡Y eso no es todo! ¡Disfruta de una increíble terraza para reuniones y BBQs con tus seres queridos en cualquier momento que desees!",
+    "amenidades": [
+      "balcon",
+      "bbq",
+      "terraza"
+    ],
+    "lat": "11.234222344117383",
+    "lng": "-74.18924309646651",
+    "estado": "Activo",
+    "_source": "wasi"
+  },
+  {
+    "id": "wasi-10275930-venta",
+    "codigo": "10275930",
+    "operation": "venta",
+    "negocio": "venta",
+    "type": "Casa",
+    "title": "Se vende casa en Conjunto San Lorenzo, Santa Marta",
+    "zone": "Santa Marta",
+    "city": "Santa Marta",
+    "price": "$350.000.000",
+    "priceValue": 350000000,
+    "currency": "COP",
+    "tag": "En venta",
+    "tagClass": "",
+    "image": "https://images.wasi.co/inmuebles/_se_vende_casa_en_conjunto_san_1786588270-292_1972.jpg",
+    "photos": [
+      "https://images.wasi.co/inmuebles/_se_vende_casa_en_conjunto_san_1786588270-292_1972.jpg"
+    ],
+    "specs": [
+      {
+        "value": "3",
+        "label": "alcobas"
+      },
+      {
+        "value": "1",
+        "label": "garaje"
+      },
+      {
+        "value": "3",
+        "label": "baños"
+      },
+      {
+        "value": "116",
+        "label": "m²"
+      }
+    ],
+    "estrato": "3",
+    "habitaciones": 3,
+    "banos": 3,
+    "garajes": 1,
+    "area": 116,
+    "descripcion": "<p>Se ofrece en venta una encantadora casa ubicada en la vibrante ciudad de Santa Marta, en la hermosa regi&oacute;n de Magdalena. Esta propiedad cuenta con un &aacute;rea total de 116 m2 de terreno, de los cuales 89 m2 est&aacute;n construidos.&nbsp;Con tres c&oacute;modas alcobas, dos ba&ntilde;os, ba&ntilde;o social y una espectacular terraza en el segundo piso con vista a la pisciina&nbsp;esta casa es ideal para una familia&nbsp;o una pareja que busca establecerse en una zona residencial tranquila. Adicionalmente cuenta con un parqueadero cubierto para 2 vehiculos.</p>\n\n<p>El inmueble se encuentra en una urbanizaci&oacute;n cerrada, con acceso pavimentado y vigilancia las 24 horas. Tambi&eacute;n cuenta con una amplia &aacute;rea social para el disfrute de sus residentes, as&iacute; como un sal&oacute;n comunal y una piscina para refrescarse en los d&iacute;as de calor. Adem&aacute;s, los habitantes de esta casa podr&aacute;n disfrutar del jard&iacute;n y las zonas verdes cercanas, donde podr&aacute;n relajarse y conectar con la naturaleza.</p>\n\n<p>No pierdas la oportunidad de adquirir un inmueble multifamiliar en la hermosa ciudad de Santa Marta, con todas las comodidades y caracter&iacute;sticas que una familia moderna necesita para vivir en armon&iacute;a y confort. &iexcl;Cont&aacute;ctanos hoy para m&aacute;s informaci&oacute;n y programar una visita a esta magn&iacute;fica propiedad!</p>",
+    "descripcionPlana": "Se ofrece en venta una encantadora casa ubicada en la vibrante ciudad de Santa Marta, en la hermosa región de Magdalena. Esta propiedad cuenta con un área total de 116 m2 de terreno, de los cuales 89 m2 están construidos. Con tres cómodas alcobas, dos baños, baño social y una espectacular terraza en el segundo piso con vista a la pisciina esta casa es ideal para una familia o una pareja que busca establecerse en una zona residencial tranquila. Adicionalmente cuenta con un parqueadero cubierto para 2 vehiculos. El inmueble se encuentra en una urbanización cerrada, con acceso pavimentado y vigilancia las 24 horas. También cuenta con una amplia área social para el disfrute de sus residentes, así como un salón comunal y una piscina para refrescarse en los días de calor. Además, los habitantes de esta casa podrán disfrutar del jardín y las zonas verdes cercanas, donde podrán relajarse y conectar con la naturaleza. No pierdas la oportunidad de adquirir un inmueble multifamiliar en la hermosa ciudad de Santa Marta, con todas las comodidades y características que una familia moderna necesita para vivir en armonía y confort. ¡Contáctanos hoy para más información y programar una visita a esta magnífica propiedad!",
+    "amenidades": [
+      "piscina",
+      "vigilancia",
+      "terraza",
+      "salon",
+      "urbanizacion"
+    ],
+    "lat": "",
+    "lng": "",
+    "estado": "Activo",
+    "_source": "wasi"
+  },
+  {
+    "id": "wasi-10275929-venta",
+    "codigo": "10275929",
+    "operation": "venta",
+    "negocio": "venta",
+    "type": "Apartamento",
+    "title": "Loft en venta en pozos colorados",
+    "zone": "Santa Marta",
+    "city": "Santa Marta",
+    "price": "$595.000.000",
+    "priceValue": 595000000,
+    "currency": "COP",
+    "tag": "En venta",
+    "tagClass": "",
+    "image": "https://images.wasi.co/inmuebles/_loft_en_venta_en_pozos_colorad_1786588263-6915_4234.jpg",
+    "photos": [
+      "https://images.wasi.co/inmuebles/_loft_en_venta_en_pozos_colorad_1786588263-6915_4234.jpg"
+    ],
+    "specs": [
+      {
+        "value": "1",
+        "label": "alcoba"
+      },
+      {
+        "value": "1",
+        "label": "garaje"
+      },
+      {
+        "value": "2",
+        "label": "baños"
+      }
+    ],
+    "estrato": "6",
+    "habitaciones": 1,
+    "banos": 2,
+    "garajes": 1,
+    "area": 0,
+    "descripcion": "Apartamento tipo loft de dos baños completos, amoblado, con cocina, zona de lavandería y balcón.&nbsp;<div>Este apartamento está ubicado en el edificio Sui Loft, a media cuadra de la playa, en el sector hotelero entre el Hilton y el irotama.&nbsp;</div><div>El edificio tiene piscina, gimnasio, sala de negocios, zona de lavandería, rooftop con jacuzzi y zona q.&nbsp;</div><div>Este apartamento cuenta con parqueadero y con depósito&nbsp;</div>",
+    "descripcionPlana": "Apartamento tipo loft de dos baños completos, amoblado, con cocina, zona de lavandería y balcón. Este apartamento está ubicado en el edificio Sui Loft, a media cuadra de la playa, en el sector hotelero entre el Hilton y el irotama. El edificio tiene piscina, gimnasio, sala de negocios, zona de lavandería, rooftop con jacuzzi y zona q. Este apartamento cuenta con parqueadero y con depósito",
+    "amenidades": [
+      "piscina",
+      "gimnasio",
+      "amoblado",
+      "jacuzzi",
+      "balcon",
+      "deposito"
+    ],
+    "lat": "11.150836836628056",
+    "lng": "-74.22547442386067",
+    "estado": "Activo",
+    "_source": "wasi"
+  },
+  {
+    "id": "wasi-10275928-venta",
+    "codigo": "10275928",
+    "operation": "venta",
+    "negocio": "venta",
+    "type": "Apartamento",
+    "title": "Apartasuite turístico en venta en Reserva del Mar II",
+    "zone": "Santa Marta",
+    "city": "Santa Marta",
+    "price": "$415.000.000",
+    "priceValue": 415000000,
+    "currency": "COP",
+    "tag": "En venta",
+    "tagClass": "",
+    "image": "https://images.wasi.co/inmuebles/_apartasuite_turstico_en_venta_1786588259-5436_9958.jpg",
+    "photos": [
+      "https://images.wasi.co/inmuebles/_apartasuite_turstico_en_venta_1786588259-5436_9958.jpg"
+    ],
+    "specs": [
+      {
+        "value": "1",
+        "label": "alcoba"
+      },
+      {
+        "value": "1",
+        "label": "baño"
+      }
+    ],
+    "estrato": "",
+    "habitaciones": 1,
+    "banos": 1,
+    "garajes": 0,
+    "area": 0,
+    "descripcion": "<p>🏖️ <strong>Apartasuite en venta en Reserva del Mar II, Santa Marta</strong></p>\n\n<p style=\"text-align:justify\">Descubre una excelente oportunidad de inversi&oacute;n inmobiliaria en <strong>Rodadero Sur / Playa Salguero</strong>, una de las zonas tur&iacute;sticas con mayor proyecci&oacute;n de Santa Marta.</p>\n\n<p style=\"text-align:justify\">Este apartasuite de <strong>36,4 m&sup2;</strong>, ubicado en <strong>piso 9</strong>, se entrega <strong>amoblado y listo para usar</strong>, ideal para quienes buscan una propiedad compacta, funcional y con vocaci&oacute;n para <strong>renta corta, segunda vivienda o inversi&oacute;n tur&iacute;stica</strong>.</p>\n\n<p style=\"text-align:justify\">✨ <strong>Caracter&iacute;sticas principales:</strong></p>\n\n<p style=\"text-align:justify\">✅ 36,4 m&sup2; de &aacute;rea construida<br />\n✅ 1 habitaci&oacute;n<br />\n✅ 1 ba&ntilde;o<br />\n✅ Cocina integral<br />\n✅ Sala funcional con sof&aacute;<br />\n✅ Amoblado y listo para operar<br />\n✅ Vista hacia la Sierra Nevada<br />\n✅ Estrato 6<br />\n✅ Edificio con ascensor<br />\n✅ Ubicaci&oacute;n estrat&eacute;gica en Reserva del Mar II</p>\n\n<p style=\"text-align:justify\">🌴 <strong>Amenidades del edificio</strong></p>\n\n<p style=\"text-align:justify\">Reserva del Mar II ofrece una experiencia tipo resort, pensada para propietarios, hu&eacute;spedes e inversionistas que valoran comodidad, ubicaci&oacute;n y entretenimiento en un solo lugar:</p>\n\n<p style=\"text-align:justify\">🏊 Piscinas<br />\n💪 Gimnasio<br />\n💻 Coworking<br />\n🍽️ Zonas BBQ<br />\n🛎️ Recepci&oacute;n<br />\n🛡️ Vigilancia 24 horas<br />\n🚗 Parqueaderos comunes<br />\n🌅 Zonas sociales para descanso y disfrute</p>\n\n<p style=\"text-align:justify\">📍 <strong>Ubicaci&oacute;n estrat&eacute;gica en Playa Salguero</strong></p>\n\n<p style=\"text-align:justify\">El inmueble se encuentra en el sector de <strong>Rodadero Sur / Playa Salguero</strong>, cerca de la playa, zonas comerciales, restaurantes, hoteles, v&iacute;as principales y atractivos tur&iacute;sticos de Santa Marta. Su ubicaci&oacute;n lo convierte en una alternativa muy atractiva para compradores que buscan disfrutar la ciudad y, al mismo tiempo, generar ingresos mediante renta vacacional.</p>\n\n<p style=\"text-align:justify\">💼 <strong>Ideal para inversionistas</strong></p>\n\n<p style=\"text-align:justify\">Por su tama&ntilde;o, dotaci&oacute;n, ubicaci&oacute;n y amenidades, este apartasuite representa una opci&oacute;n interesante para quienes buscan un activo inmobiliario tur&iacute;stico en Santa Marta, con potencial para operar en plataformas de alojamiento y atender turistas, parejas, ejecutivos o viajeros que buscan estad&iacute;as c&oacute;modas en una zona de alta demanda.</p>\n\n<p style=\"text-align:justify\">🔑 <strong>Una propiedad lista para comenzar a disfrutar o rentabilizar.</strong></p>\n\n<p style=\"text-align:justify\">📲 <strong>Cont&aacute;ctanos hoy y agenda tu visita con Caribe Inmobiliario. Este apartasuite en Reserva del Mar II puede ser la inversi&oacute;n que estabas esperando en Santa Marta.</strong></p>",
+    "descripcionPlana": "🏖️ Apartasuite en venta en Reserva del Mar II, Santa Marta Descubre una excelente oportunidad de inversión inmobiliaria en Rodadero Sur / Playa Salguero , una de las zonas turísticas con mayor proyección de Santa Marta. Este apartasuite de 36,4 m² , ubicado en piso 9 , se entrega amoblado y listo para usar , ideal para quienes buscan una propiedad compacta, funcional y con vocación para renta corta, segunda vivienda o inversión turística . ✨ Características principales: ✅ 36,4 m² de área construida ✅ 1 habitación ✅ 1 baño ✅ Cocina integral ✅ Sala funcional con sofá ✅ Amoblado y listo para operar ✅ Vista hacia la Sierra Nevada ✅ Estrato 6 ✅ Edificio con ascensor ✅ Ubicación estratégica en Reserva del Mar II 🌴 Amenidades del edificio Reserva del Mar II ofrece una experiencia tipo resort, pensada para propietarios, huéspedes e inversionistas que valoran comodidad, ubicación y entretenimiento en un solo lugar: 🏊 Piscinas 💪 Gimnasio 💻 Coworking 🍽️ Zonas BBQ 🛎️ Recepción 🛡️ Vigilancia 24 horas 🚗 Parqueaderos comunes 🌅 Zonas sociales para descanso y disfrute 📍 Ubicación estratégica en Playa Salguero El inmueble se encuentra en el sector de Rodadero Sur / Playa Salguero , cerca de la playa, zonas comerciales, restaurantes, hoteles, vías principales y atractivos turísticos de Santa Marta. Su ubicación lo convierte en una alternativa muy atractiva para compradores que buscan disfrutar la ciudad y, al mismo tiempo, generar ingresos mediante renta vacacional. 💼 Ideal para inversionistas Por su tamaño, dotación, ubicación y amenidades, este apartasuite representa una opción interesante para quienes buscan un activo inmobiliario turístico en Santa Marta, con potencial para operar en plataformas de alojamiento y atender turistas, parejas, ejecutivos o viajeros que buscan estadías cómodas en una zona de alta demanda. 🔑 Una propiedad lista para comenzar a disfrutar o rentabilizar. 📲 Contáctanos hoy y agenda tu visita con Caribe Inmobiliario. Este apartasuite en Reserva del Mar II puede ser la inversión que estabas esperando en Santa Marta.",
+    "amenidades": [
+      "piscina",
+      "ascensor",
+      "gimnasio",
+      "amoblado",
+      "vigilancia",
+      "bbq",
+      "turismo"
+    ],
+    "lat": "11.1925036",
+    "lng": "-74.2282683",
+    "estado": "Activo",
+    "_source": "wasi"
+  },
+  {
+    "id": "wasi-10275927-venta",
+    "codigo": "10275927",
+    "operation": "venta",
+    "negocio": "venta",
+    "type": "Lote Comercial",
+    "title": "Venta de Cabaña en playa salguero, Santa Marta",
+    "zone": "Santa Marta",
+    "city": "Santa Marta",
+    "price": "$600.000.000",
+    "priceValue": 600000000,
+    "currency": "COP",
+    "tag": "En venta",
+    "tagClass": "",
+    "image": "https://images.wasi.co/inmuebles/_venta_de_cabaa_en_playa_salgue_1786588255-6512_8805.jpg",
+    "photos": [
+      "https://images.wasi.co/inmuebles/_venta_de_cabaa_en_playa_salgue_1786588255-6512_8805.jpg"
+    ],
+    "specs": [
+      {
+        "value": "2",
+        "label": "alcobas"
+      },
+      {
+        "value": "2",
+        "label": "garajes"
+      },
+      {
+        "value": "4",
+        "label": "baños"
+      },
+      {
+        "value": "360",
+        "label": "m²"
+      }
+    ],
+    "estrato": "3",
+    "habitaciones": 2,
+    "banos": 4,
+    "garajes": 2,
+    "area": 360,
+    "descripcion": "Casa lote ubicado en Playa salguero. Via principal pavimentada, cuenta con todos los servicios, excelente valorizacion, cerca a centros comerciales, colegio, supermercados, a 2 cuadras de la playa",
+    "descripcionPlana": "Casa lote ubicado en Playa salguero. Via principal pavimentada, cuenta con todos los servicios, excelente valorizacion, cerca a centros comerciales, colegio, supermercados, a 2 cuadras de la playa",
+    "amenidades": [],
+    "lat": "11.185819",
+    "lng": "-74.230894",
+    "estado": "Activo",
+    "_source": "wasi"
+  },
   {
     "id": "wasi-10274410-venta",
     "codigo": "10274410",
@@ -25519,64 +25777,6 @@ export const wasiListings = [
     "_source": "wasi"
   },
   {
-    "id": "wasi-9050882-venta",
-    "codigo": "9050882",
-    "operation": "venta",
-    "negocio": "venta",
-    "type": "Apartamento",
-    "title": "Moderno apartamento en venta con balcón y vista en SM G-28",
-    "zone": "El Cisne, Santa Marta",
-    "city": "Santa Marta",
-    "price": "$115.000.000",
-    "priceValue": 115000000,
-    "currency": "COP",
-    "tag": "En venta",
-    "tagClass": "",
-    "image": "https://images.wasi.co/inmuebles/115173620250505094325.jpeg",
-    "photos": [
-      "https://images.wasi.co/inmuebles/115173620250505094325.jpeg",
-      "https://images.wasi.co/inmuebles/115173320250505094322.jpeg",
-      "https://images.wasi.co/inmuebles/115173520250505094323.jpeg",
-      "https://images.wasi.co/inmuebles/115173120250505094312.jpeg",
-      "https://images.wasi.co/inmuebles/115173220250505094320.jpeg",
-      "https://images.wasi.co/inmuebles/115173420250505094323.jpeg"
-    ],
-    "specs": [
-      {
-        "value": "2",
-        "label": "alcobas"
-      },
-      {
-        "value": "2",
-        "label": "garajes"
-      },
-      {
-        "value": "1",
-        "label": "baño"
-      },
-      {
-        "value": "47",
-        "label": "m²"
-      }
-    ],
-    "estrato": "3",
-    "habitaciones": 2,
-    "banos": 1,
-    "garajes": 2,
-    "area": 47,
-    "descripcion": "<p>Descubre este acogedor y moderno apartamento en venta en la hermosa ciudad de <strong>Santa Marta</strong> 🌴☀️. Ubicado estrat&eacute;gicamente en el departamento del Magdalena, cuenta con <strong>47 m&sup2; de &aacute;rea total y 46 m&sup2; construidos</strong>, perfecto para quienes buscan comodidad, estilo y una excelente ubicaci&oacute;n.</p>\n\n<p>🏠 <strong>Distribuci&oacute;n funcional:</strong><br />\n✅ 2 habitaciones 🛏️<br />\n✅ 2 ba&ntilde;os 🚿 (incluye ba&ntilde;o privado en la habitaci&oacute;n principal)<br />\n✅ Cocina integral moderna 🍳<br />\n✅ Aire acondicionado ❄️<br />\n✅ Balc&oacute;n con vista panor&aacute;mica 🌇<br />\n✅ 2 garajes privados 🚗🚗</p>\n\n<p>🛋️ Ideal para familias, parejas o como inversi&oacute;n, este apartamento te brinda espacios acogedores, ventilados y listos para disfrutar.</p>\n\n<p>🌳 <strong>Beneficios adicionales:</strong><br />\n✨ Ba&ntilde;o auxiliar para visitantes<br />\n✨ Acceso pavimentado 🛣️<br />\n✨ Entorno natural con &aacute;rboles frutales 🍊🍋<br />\n✨ Garita de entrada para mayor seguridad 🛡️<br />\n✨ Ubicaci&oacute;n cercana a zonas tur&iacute;sticas, playas y entretenimiento 🎡🏖️</p>\n\n<p>Vive el estilo de vida que mereces o haz una inversi&oacute;n inteligente en una de las ciudades m&aacute;s encantadoras de Colombia 🇨🇴.</p>\n\n<p>📞 &iexcl;Cont&aacute;ctanos hoy mismo y agenda tu visita! Te aseguramos que te enamorar&aacute;s a primera vista ❤️🔑</p>\n",
-    "descripcionPlana": "Descubre este acogedor y moderno apartamento en venta en la hermosa ciudad de Santa Marta 🌴☀️. Ubicado estratégicamente en el departamento del Magdalena, cuenta con 47 m² de área total y 46 m² construidos , perfecto para quienes buscan comodidad, estilo y una excelente ubicación. 🏠 Distribución funcional: ✅ 2 habitaciones 🛏️ ✅ 2 baños 🚿 (incluye baño privado en la habitación principal) ✅ Cocina integral moderna 🍳 ✅ Aire acondicionado ❄️ ✅ Balcón con vista panorámica 🌇 ✅ 2 garajes privados 🚗🚗 🛋️ Ideal para familias, parejas o como inversión, este apartamento te brinda espacios acogedores, ventilados y listos para disfrutar. 🌳 Beneficios adicionales: ✨ Baño auxiliar para visitantes ✨ Acceso pavimentado 🛣️ ✨ Entorno natural con árboles frutales 🍊🍋 ✨ Garita de entrada para mayor seguridad 🛡️ ✨ Ubicación cercana a zonas turísticas, playas y entretenimiento 🎡🏖️ Vive el estilo de vida que mereces o haz una inversión inteligente en una de las ciudades más encantadoras de Colombia 🇨🇴. 📞 ¡Contáctanos hoy mismo y agenda tu visita! Te aseguramos que te enamorarás a primera vista ❤️🔑",
-    "amenidades": [
-      "balcon",
-      "turismo",
-      "aire"
-    ],
-    "lat": "11.2137605",
-    "lng": "-74.1623425",
-    "estado": "Activo",
-    "_source": "wasi"
-  },
-  {
     "id": "wasi-9048818-venta",
     "codigo": "9048818",
     "operation": "venta",
@@ -42908,74 +43108,6 @@ export const wasiListings = [
     "_source": "wasi"
   },
   {
-    "id": "wasi-7081306-venta",
-    "codigo": "7081306",
-    "operation": "venta",
-    "negocio": "venta",
-    "type": "Apartamento",
-    "title": "Venta de apartamento cerca del mar se puede arrendar por días",
-    "zone": "Rodadero Sur, Santa Marta",
-    "city": "Santa Marta",
-    "price": "$750.000.000",
-    "priceValue": 750000000,
-    "currency": "COP",
-    "tag": "En venta",
-    "tagClass": "",
-    "image": "https://images.wasi.co/inmuebles/15326120231110121244.jpg",
-    "photos": [
-      "https://images.wasi.co/inmuebles/15326120231110121244.jpg",
-      "https://images.wasi.co/inmuebles/15326620231110121346.jpg",
-      "https://images.wasi.co/inmuebles/15326820231110121346.jpg",
-      "https://images.wasi.co/inmuebles/15326220231110121345.jpg",
-      "https://images.wasi.co/inmuebles/15326320231110121345.jpg",
-      "https://images.wasi.co/inmuebles/15326520231110121346.jpg",
-      "https://images.wasi.co/inmuebles/15326420231110121345.jpg",
-      "https://images.wasi.co/inmuebles/15326720231110121346.jpg",
-      "https://images.wasi.co/inmuebles/153261320231110121418.jpg",
-      "https://images.wasi.co/inmuebles/15326920231110121417.jpg",
-      "https://images.wasi.co/inmuebles/153261020231110121417.jpg",
-      "https://images.wasi.co/inmuebles/153261220231110121418.jpg",
-      "https://images.wasi.co/inmuebles/153261120231110121417.jpg",
-      "https://images.wasi.co/inmuebles/153261420231110121418.jpg",
-      "https://images.wasi.co/inmuebles/153261520231110121447.jpg",
-      "https://images.wasi.co/inmuebles/153261620231110121447.jpg",
-      "https://images.wasi.co/inmuebles/153261720231110121447.jpg",
-      "https://images.wasi.co/inmuebles/153261820231110121505.jpg",
-      "https://images.wasi.co/inmuebles/153261920231110121506.jpg",
-      "https://images.wasi.co/inmuebles/153262020231110121506.jpg",
-      "https://images.wasi.co/inmuebles/153262120231110121506.jpg"
-    ],
-    "specs": [
-      {
-        "value": "2",
-        "label": "alcobas"
-      },
-      {
-        "value": "1",
-        "label": "garaje"
-      },
-      {
-        "value": "2",
-        "label": "baños"
-      }
-    ],
-    "estrato": "5",
-    "habitaciones": 2,
-    "banos": 2,
-    "garajes": 1,
-    "area": 0,
-    "descripcion": "<p style=\"text-align:justify\"><span style=\"font-size:11pt\">Venta de apartamento con vista lateral al mar desde el balc&oacute;n, en edificio con permiso para renta tur&iacute;stica, ubicado en el Rodadero Sur, cerca de centros comerciales, a pocos pasos de Marino, restaurantes, supermercados, transporte p&uacute;blico continuo.</span></p>\n\n<p style=\"text-align:justify\"><span style=\"font-size:11pt\">Es una excelente oportunidad de inversi&oacute;n porque puedes recibir ingresos adicionales en temporadas tur&iacute;sticas gracias al alquiler por d&iacute;as.</span></p>\n\n<p style=\"text-align:justify\"><span style=\"font-size:11pt\">Caracter&iacute;sticas:</span></p>\n\n<p><span style=\"font-size:11pt\">Sala-comedor, balc&oacute;n con vista lateral mar, cocina abierta con pantry, zona de labores, 2 habitaciones, 2 ba&ntilde;os, 1 parqueadero, piso 8.</span></p>\n\n<p><span style=\"font-size:11pt\">El apartamento es nuevo.</span></p>\n\n<p><span style=\"font-size:11pt\">&Aacute;rea: 84 m2</span></p>\n\n<p><span style=\"font-size:11pt\">Administraci&oacute;n: 520 mil pesos.</span></p>\n\n<p><span style=\"font-size:11.0pt\">Precio: 750 millones de pesos.</span></p>\n",
-    "descripcionPlana": "Venta de apartamento con vista lateral al mar desde el balcón, en edificio con permiso para renta turística, ubicado en el Rodadero Sur, cerca de centros comerciales, a pocos pasos de Marino, restaurantes, supermercados, transporte público continuo. Es una excelente oportunidad de inversión porque puedes recibir ingresos adicionales en temporadas turísticas gracias al alquiler por días. Características: Sala-comedor, balcón con vista lateral mar, cocina abierta con pantry, zona de labores, 2 habitaciones, 2 baños, 1 parqueadero, piso 8. El apartamento es nuevo. Área: 84 m2 Administración: 520 mil pesos. Precio: 750 millones de pesos.",
-    "amenidades": [
-      "balcon",
-      "turismo"
-    ],
-    "lat": "11.196967893740249",
-    "lng": "-74.22734498977663",
-    "estado": "Activo",
-    "_source": "wasi"
-  },
-  {
     "id": "wasi-7079778-venta",
     "codigo": "7079778",
     "operation": "venta",
@@ -43041,78 +43173,6 @@ export const wasiListings = [
     ],
     "lat": "11.203673654423433",
     "lng": "-74.22734229745791",
-    "estado": "Activo",
-    "_source": "wasi"
-  },
-  {
-    "id": "wasi-7079194-venta",
-    "codigo": "7079194",
-    "operation": "venta",
-    "negocio": "venta",
-    "type": "Apartamento",
-    "title": "Venta de apartamento con permiso para renta turística en el Rodadero",
-    "zone": "Rodadero Sur, Santa Marta",
-    "city": "Santa Marta",
-    "price": "$750.000.000",
-    "priceValue": 750000000,
-    "currency": "COP",
-    "tag": "En venta",
-    "tagClass": "",
-    "image": "https://images.wasi.co/inmuebles/15326120231109120747.jpg",
-    "photos": [
-      "https://images.wasi.co/inmuebles/15326120231109120747.jpg",
-      "https://images.wasi.co/inmuebles/15326520231109120833.jpg",
-      "https://images.wasi.co/inmuebles/15326220231109120832.jpg",
-      "https://images.wasi.co/inmuebles/15326320231109120832.jpg",
-      "https://images.wasi.co/inmuebles/15326620231109120833.jpg",
-      "https://images.wasi.co/inmuebles/15326420231109120833.jpg",
-      "https://images.wasi.co/inmuebles/15326720231109120911.jpg",
-      "https://images.wasi.co/inmuebles/15326820231109120951.jpg",
-      "https://images.wasi.co/inmuebles/153261420231109120954.jpg",
-      "https://images.wasi.co/inmuebles/153261120231109120952.jpg",
-      "https://images.wasi.co/inmuebles/153261520231109121023.jpg",
-      "https://images.wasi.co/inmuebles/153261220231109120953.jpg",
-      "https://images.wasi.co/inmuebles/153261620231109121023.jpg",
-      "https://images.wasi.co/inmuebles/153261020231109120952.jpg",
-      "https://images.wasi.co/inmuebles/153261720231109121023.jpg",
-      "https://images.wasi.co/inmuebles/153261320231109120953.jpg",
-      "https://images.wasi.co/inmuebles/153261820231109121024.jpg",
-      "https://images.wasi.co/inmuebles/15326920231109120952.jpg",
-      "https://images.wasi.co/inmuebles/153261920231109121024.jpg",
-      "https://images.wasi.co/inmuebles/153262020231109121024.jpg",
-      "https://images.wasi.co/inmuebles/153262120231109121024.jpg",
-      "https://images.wasi.co/inmuebles/153262220231109121025.jpg",
-      "https://images.wasi.co/inmuebles/153262320231109121025.jpg"
-    ],
-    "specs": [
-      {
-        "value": "2",
-        "label": "alcobas"
-      },
-      {
-        "value": "1",
-        "label": "garaje"
-      },
-      {
-        "value": "2",
-        "label": "baños"
-      }
-    ],
-    "estrato": "6",
-    "habitaciones": 2,
-    "banos": 2,
-    "garajes": 1,
-    "area": 0,
-    "descripcion": "<p style=\"text-align:justify\"><span style=\"font-size:11pt\"><span style=\"font-size:10.5pt\">Venta de apartamento con vista al mar, cuenta con permiso para renta tur&iacute;stica, ubicado en el Rodadero en la ciudad de Santa Marta, a pocos minutos de atracciones como Mundo Marino, cerca de centros comerciales, supermercados; transporte p&uacute;blico continuo, cerca del mar.</span></span></p>\n\n<p style=\"text-align:justify\"><span style=\"font-size:11pt\"><span style=\"font-size:10.5pt\">Aprovecha esta excelente oportunidad de generar ingresos adicionales arrendando el apartamento por d&iacute;as.</span></span></p>\n\n<p style=\"text-align:justify\"><span style=\"font-size:11pt\"><span style=\"font-size:10.5pt\">Caracter&iacute;sticas:</span></span></p>\n\n<p style=\"text-align:justify\"><span style=\"font-size:11pt\"><span style=\"font-size:10.5pt\">Sala comedor, cocina integral tipo americano, zona de labores, 2 habitaciones, 2 ba&ntilde;os, 1 parqueadero.</span></span></p>\n\n<p style=\"text-align:justify\"><span style=\"font-size:11pt\"><span style=\"font-size:10.5pt\">El edificio cuenta con dos piscinas, piscina para ni&ntilde;os, teatro, ba&ntilde;o turco, gimnasio dotado, coworking.</span></span></p>\n\n<p style=\"text-align:justify\">&nbsp;</p>\n\n<p style=\"text-align:justify\"><span style=\"font-size:11pt\"><span style=\"font-size:10.5pt\">&Aacute;rea: 73 m2</span></span></p>\n\n<p style=\"text-align:justify\"><span style=\"font-size:11pt\"><span style=\"font-size:10.5pt\">Administraci&oacute;n: 455 mil pesos</span></span></p>\n\n<p><span style=\"font-size:10.5pt\">Precio: 750 millones de pesos</span></p>\n",
-    "descripcionPlana": "Venta de apartamento con vista al mar, cuenta con permiso para renta turística, ubicado en el Rodadero en la ciudad de Santa Marta, a pocos minutos de atracciones como Mundo Marino, cerca de centros comerciales, supermercados; transporte público continuo, cerca del mar. Aprovecha esta excelente oportunidad de generar ingresos adicionales arrendando el apartamento por días. Características: Sala comedor, cocina integral tipo americano, zona de labores, 2 habitaciones, 2 baños, 1 parqueadero. El edificio cuenta con dos piscinas, piscina para niños, teatro, baño turco, gimnasio dotado, coworking. Área: 73 m2 Administración: 455 mil pesos Precio: 750 millones de pesos",
-    "amenidades": [
-      "piscina",
-      "gimnasio",
-      "turismo",
-      "vista_mar"
-    ],
-    "lat": "11.195641788921545",
-    "lng": "-74.22661542892457",
     "estado": "Activo",
     "_source": "wasi"
   },

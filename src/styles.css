@@ -3149,6 +3149,38 @@ html.dark .buy-dd-clear { background: #1c1c1c; border-color: #333; color: #d1d5d
   padding: 4px 14px; border-radius: 999px;
   letter-spacing: .06em; text-transform: uppercase;
 }
+.vip-carousel-wrapper {
+  position: relative;
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.vip-carousel-track {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  flex: 1;
+  padding-bottom: 4px;
+}
+.vip-carousel-track::-webkit-scrollbar { display: none; }
+.vip-carousel-btn {
+  flex-shrink: 0;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,.12);
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .2s;
+  z-index: 2;
+}
+.vip-carousel-btn:hover { background: rgba(255,255,255,.25); }
 .vip-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -3156,6 +3188,9 @@ html.dark .buy-dd-clear { background: #1c1c1c; border-color: #333; color: #d1d5d
   margin-top: 28px;
 }
 .vip-card {
+  flex: 0 0 320px;
+  min-width: 0;
+  scroll-snap-align: start;
   border-radius: 16px; overflow: hidden;
   background: rgba(255,255,255,.07);
   border: 1.5px solid rgba(255,255,255,.1);
@@ -3189,8 +3224,19 @@ html.dark .buy-dd-clear { background: #1c1c1c; border-color: #333; color: #d1d5d
 
 @media (max-width: 768px) {
   .vip-section { padding: 40px 0; }
-  /* Scroll horizontal en móvil para los VIP */
   .vip-section .container { overflow: visible; }
+  /* Ocultar botones de flecha en móvil — el scroll táctil es suficiente */
+  .vip-carousel-btn { display: none; }
+  .vip-carousel-track {
+    margin-left: calc(-1 * var(--container-px, 20px));
+    margin-right: calc(-1 * var(--container-px, 20px));
+    padding-left: var(--container-px, 20px);
+    padding-right: var(--container-px, 20px);
+  }
+  .vip-card {
+    flex: 0 0 260px;
+    min-width: 260px;
+  }
   .vip-grid {
     display: flex;
     flex-direction: row;
