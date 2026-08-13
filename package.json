@@ -1,0 +1,28 @@
+{
+  "name": "sobrenatural-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Sitio web de Grupo Sobrenatural Inmobiliaria — Santa Marta, Magdalena",
+  "scripts": {
+    "dev": "vite",
+    "sync-wasi": "node scripts/sync-wasi.mjs",
+    "sitemap": "node scripts/generate-sitemap.mjs",
+    "prebuild": "node scripts/push-to-wasi.mjs && node scripts/sync-wasi.mjs && node scripts/generate-sitemap.mjs",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy:hostinger": "node scripts/deploy-hostinger.mjs"
+  },
+  "dependencies": {
+    "@emailjs/browser": "^4.4.1",
+    "firebase": "^12.12.1",
+    "jszip": "^3.10.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "basic-ftp": "^5.0.5",
+    "vite": "^5.4.10"
+  }
+}

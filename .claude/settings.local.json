@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "mcp__Claude_in_Chrome__tabs_context_mcp",
+      "mcp__Claude_in_Chrome__computer",
+      "Bash(dir /b)",
+      "Bash(powershell -Command \"Compress-Archive -Path 'dist\\\\*' -DestinationPath 'sobrenatural-hostinger.zip' -Force\")",
+      "Bash(powershell -Command \"\\(Get-Item 'C:\\\\Users\\\\Ryzen 3 - Gamer\\\\Downloads\\\\grupo sobrenatural\\\\123\\\\sobrenatural-web\\\\sobrenatural-web\\\\sobrenatural-hostinger.zip'\\).length / 1MB\")",
+      "mcp__Claude_in_Chrome__navigate",
+      "mcp__Claude_in_Chrome__tabs_create_mcp",
+      "mcp__Claude_in_Chrome__read_page",
+      "Bash(node -e ' *)",
+      "Bash(grep -o \".\\\\{200\\\\}.map\\(\\(k,Q\\)=>.\\\\{200\\\\}\" \"C:/Users/Ryzen 3 - Gamer/Pictures/GRUPO SOBRENATURAL/sobrenatural-web/sobrenatural-web/dist/assets/PropertyDetail-DNnYm8jw.js\")"
+    ]
+  }
+}

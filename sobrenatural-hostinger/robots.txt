@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://sobrenaturalinmobiliaria.com/sitemap.xml
+
+# Bloquear rutas de admin y privadas
+Disallow: /admin
+Disallow: /api/
+
+# Crawl delay para bots agresivos
+Crawl-delay: 2

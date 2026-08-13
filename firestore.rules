@@ -1,0 +1,57 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.rol == 'admin';
+    }
+
+    // Usuarios: cada uno lee/escribe su propio perfil; admin lee todos
+    match /users/{uid} {
+      allow read:   if request.auth.uid == uid || isAdmin();
+      allow create: if request.auth.uid == uid;
+      allow update: if request.auth.uid == uid || isAdmin();
+      allow delete: if isAdmin();
+
+      // Favoritos: subcolección privada por usuario
+      match /favorites/{propId} {
+        allow read, write: if request.auth != null && request.auth.uid == uid;
+      }
+    }
+
+    // Inmuebles: lectura pública; crear = autenticado; editar/borrar = dueño o admin
+    match /listings/{id} {
+      allow read:   if true;
+      allow create: if request.auth != null;
+      allow update: if request.auth != null
+        && (resource.data.userId == request.auth.uid || isAdmin());
+      allow delete: if isAdmin();
+    }
+
+    // Leads: cualquiera crea; solo admin lee/actualiza/borra
+    match /leads/{id} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Blog: lectura pública; escritura solo admin
+    match /blogPosts/{id} {
+      allow read:              if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Configuración (contador de códigos de inmueble):
+    //  - Lectura: cualquier usuario autenticado (necesaria para generar el código al publicar)
+    //  - Escritura: el admin puede todo; un usuario autenticado solo puede
+    //    incrementar listingCount (entero monotónico creciente) — anti-manipulación.
+    match /settings/{id} {
+      allow read: if request.auth != null;
+      allow write: if isAdmin()
+        || (request.auth != null
+            && request.resource.data.listingCount is int
+            && (resource == null
+                || request.resource.data.listingCount > resource.data.listingCount));
+    }
+  }
+}

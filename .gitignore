@@ -1,0 +1,52 @@
+# Environment secrets
+.env
+# Caché local de sincronización Firebase → Wasi (no subir a Git)
+scripts/.wasi-sync-cache.json
+.env.local
+.env.production
+
+# Firebase Admin SDK keys (NUNCA subir a Git)
+*firebase-adminsdk*.json
+*serviceAccount*.json
+*service-account*.json
+
+# Credenciales FTP de Hostinger (NUNCA subir a Git)
+hostinger-ftp.json
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Production build
+dist
+dist-ssr
+build
+
+# Archivos temporales de Vite
+vite.config.js.timestamp-*
+*.timestamp-*.mjs
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Environment
+.env
+.env.local
+.env.*.local

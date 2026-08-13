@@ -1,0 +1,22 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Fotos de inmuebles: cualquier usuario autenticado sube; lectura pública
+    match /listings/{allPaths=**} {
+      allow read:  if true;
+      allow write: if request.auth != null
+        && request.resource.size < 5 * 1024 * 1024   // máx 5MB por archivo
+        && (request.resource.contentType.matches('image/.*')
+            || request.resource.contentType == 'application/pdf'
+            || request.resource.contentType.matches('application/.*word.*')
+            || request.resource.contentType.matches('application/.*officedocument.*'));
+    }
+
+    // El resto: solo admin (usando custom claim o email — se verifica con Firestore)
+    match /{allPaths=**} {
+      allow read:  if true;
+      allow write: if false;
+    }
+  }
+}

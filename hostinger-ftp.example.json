@@ -1,0 +1,8 @@
+{
+  "host": "ftp.tudominio.com",
+  "user": "u123456789.tudominio.com",
+  "password": "TU_CONTRASEÑA_FTP",
+  "port": 21,
+  "secure": false,
+  "remoteDir": "/public_html"
+}
