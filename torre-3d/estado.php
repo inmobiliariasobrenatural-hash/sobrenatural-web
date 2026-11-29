@@ -17,12 +17,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $in = json_decode(file_get_contents('php://input'), true);
     if (CLAVE === 'CAMBIA-ESTA-CLAVE') {
         http_response_code(403);
-        echo json_encode(['error' => 'Primero cambia la clave dentro de estado.php']);
+        echo json_encode(['error' => 'El panel aún no tiene clave propia. Cámbiala dentro de estado.php y vuelve a guardar.']);
         exit;
     }
     if (!is_array($in) || !hash_equals(CLAVE, (string)($in['clave'] ?? ''))) {
         http_response_code(401);
-        echo json_encode(['error' => 'Clave incorrecta']);
+        echo json_encode(['error' => 'La clave no coincide. Escríbela de nuevo o pídela al administrador.']);
         exit;
     }
     $limpiar = function ($lista) {
@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $datos = ['vendidos' => $vendidos, 'reservados' => $reservados, 'actualizado' => date('c')];
     if (file_put_contents($archivo, json_encode($datos), LOCK_EX) === false) {
         http_response_code(500);
-        echo json_encode(['error' => 'No se pudo guardar. Revisa los permisos de la carpeta.']);
+        echo json_encode(['error' => 'Los cambios no se guardaron porque el servidor no permite escribir en la carpeta. Pide a Hostinger permisos de escritura para torre-3d.']);
         exit;
     }
     echo json_encode($datos);

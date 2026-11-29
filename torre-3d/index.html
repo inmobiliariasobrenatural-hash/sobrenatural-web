@@ -10,7 +10,7 @@
   <link rel="preload" as="image" href="img/torre.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -21,14 +21,17 @@
       <span class="brand-mark">SM</span>
       <span class="brand-name">Sierra Mar <em>· Grupo Sobrenatural</em></span>
     </a>
-    <nav class="nav-links">
+    <nav class="nav-links" id="navLinks">
       <a href="#proyecto">Proyecto</a>
       <a href="#tipologias">Apartamentos</a>
       <a href="#interiores">Interiores</a>
       <a href="#penthouse">Penthouse</a>
       <a href="#simulador">Simulador</a>
     </nav>
-    <a class="btn btn-light btn-sm" href="#visita">Agendar visita</a>
+    <div class="nav-end">
+      <a class="btn btn-light btn-sm" href="#visita">Agendar visita</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">☰</button>
+    </div>
   </header>
 
   <!-- ══════════════ HERO: TORRE ══════════════ -->
@@ -64,6 +67,11 @@
         <div><b id="fcBaths">3</b><span>Baños</span></div>
       </div>
       <p class="fc-price" id="fcPrice">Desde $980 millones</p>
+      <div class="fc-step">
+        <button class="ico-btn" id="fcDown" aria-label="Ver piso inferior" data-tip="Ver piso inferior">▼</button>
+        <span>Cambiar de piso</span>
+        <button class="ico-btn" id="fcUp" aria-label="Ver piso superior" data-tip="Ver piso superior">▲</button>
+      </div>
       <button class="btn btn-light btn-block" id="fcOpen">Ver maqueta amoblada</button>
     </aside>
 
@@ -237,14 +245,20 @@
         <h2 class="display">Agenda una <em>visita</em> al apartamento modelo.</h2>
         <p class="lead">Un asesor de Grupo Sobrenatural te acompaña en el recorrido y te explica planes de pago desde planos.</p>
       </div>
-      <form class="form" id="visitForm">
-        <label>Nombre<input name="nombre" required autocomplete="name" /></label>
-        <label>Teléfono<input name="tel" required inputmode="tel" autocomplete="tel" /></label>
-        <label>Piso de interés
+      <form class="form" id="visitForm" novalidate>
+        <label for="fNombre">Nombre
+          <input id="fNombre" name="nombre" autocomplete="name" aria-describedby="eNombre" />
+          <span class="err" id="eNombre" aria-live="polite"></span>
+        </label>
+        <label for="fTel">Teléfono o WhatsApp
+          <input id="fTel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="300 123 4567" aria-describedby="eTel" />
+          <span class="err" id="eTel" aria-live="polite"></span>
+        </label>
+        <label for="formFloor">Piso de interés
           <select name="piso" id="formFloor"></select>
         </label>
-        <label>Mensaje<textarea name="msg" rows="3" placeholder="Me interesa conocer planes de pago…"></textarea></label>
-        <button class="btn btn-dark btn-block" type="submit">Enviar por WhatsApp</button>
+        <label for="fMsg">Mensaje (opcional)<textarea id="fMsg" name="msg" rows="3"></textarea></label>
+        <button class="btn btn-dark btn-block" type="submit">Enviar solicitud por WhatsApp</button>
       </form>
     </div>
   </section>

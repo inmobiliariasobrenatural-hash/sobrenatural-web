@@ -142,6 +142,7 @@ for (let n = 1; n <= N_FLOORS; n++) {
   const b = document.createElement('button'); b.textContent = n; b.title = `Piso ${n} · ${STATUS_TXT[statusOf(n)]}`
   if (statusOf(n) === 'sold') b.classList.add('sold')
   b.addEventListener('mouseenter', () => { if (!busy) { clearTimeout(hideT); setHover(n) } })
+  b.addEventListener('focus', () => { if (!busy) { clearTimeout(hideT); pinned = true; setHover(n) } })
   b.addEventListener('click', () => { if (!canHover && hovered !== n) { setHover(n); pinned = true } else openFloor(n) })
   rail.appendChild(b)
   const o = document.createElement('option'); o.value = n; o.textContent = `Piso ${n} · ${aptName(n)}`; $('formFloor').appendChild(o)
@@ -169,10 +170,13 @@ window.addEventListener('resize', placeCard)
 // ─── Torre → maqueta ────────────────────────────────────────────────────────
 const view = $('aptView'), pins = $('pins'), photo = $('roomPhoto')
 
+let opener = null, openToken = 0, lastFloor = 8
 async function openFloor(n) {
   if (busy || current) return
+  opener = document.activeElement
   if (window.scrollY > 10) { window.scrollTo({ top: 0, behavior: 'smooth' }); await wait(650) }
-  busy = true; setHover(n); card.classList.remove('show')
+  const token = ++openToken
+  busy = true; setHover(n); card.classList.remove('show'); lastFloor = n; $('formFloor').value = n
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   // 1. recorta la franja del piso de la foto
   const pts = polys[n].getAttribute('points').split(' ').map(p => toScreen(...p.split(',').map(Number)))
@@ -187,7 +191,8 @@ async function openFloor(n) {
   hero.classList.add('apt', 'zoom')
   fillApartment(n)
   view.hidden = false
-  await wait(reduce ? 0 : 380)
+  await wait(reduce ? 0 : 300)
+  if (token !== openToken) return
   // 2. la franja vuela al centro, se inclina y crece como una losa vista desde arriba
   const fr = $('aptFrame').getBoundingClientRect(), hr = hero.getBoundingClientRect()
   const cx = fr.left - hr.left + fr.width / 2, cy = fr.top - hr.top + fr.height / 2
@@ -195,13 +200,18 @@ async function openFloor(n) {
   lift.classList.add('go')
   lift.style.transform = `translate(${cx - fx}px, ${cy - fy}px) perspective(1100px) rotateX(58deg) rotateZ(-24deg) scale(${sc})`
   lift.classList.add('out')
-  await wait(reduce ? 0 : 720)
+  await wait(reduce ? 0 : 600)
+  if (token !== openToken) return
   // 3. aparece la maqueta en el mismo lugar
   view.classList.add('show')
-  await wait(700)
-  lift.className = 'lift'; lift.innerHTML = ''; lift.style.transform = ''
-  current = n; busy = false
+  current = n
+  $('aptBack').focus({ preventScroll: true })
+  await wait(reduce ? 0 : 300)
+  if (token !== openToken) return
+  clearLift()
+  busy = false
 }
+function clearLift() { const l = $('lift'); l.className = 'lift'; l.innerHTML = ''; l.style.transform = '' }
 
 function fillApartment(n) {
   const k = typeOf(n), t = TYPES[k]
@@ -226,11 +236,13 @@ function fillApartment(n) {
   ROOMS[k].forEach(([name, img, x, y, area], i) => {
     const b = document.createElement('button'); b.className = 'pin'
     b.style.left = (x / 1152 * 100) + '%'; b.style.top = (y / 864 * 100) + '%'
-    b.style.animationDelay = (0.55 + i * 0.07) + 's'
-    b.innerHTML = `<i></i><span>${name}</span>`; b.dataset.room = i
+    b.style.animationDelay = (300 + i * 25) + 'ms'
+    b.innerHTML = `<i aria-hidden="true"></i><span>${name}</span>`; b.dataset.room = i
+    b.setAttribute('aria-label', `Ver foto: ${name}`)
     b.addEventListener('click', () => openRoom(k, i)); pins.appendChild(b)
     const li = document.createElement('li'), lb = document.createElement('button')
     lb.innerHTML = `<span>${name}</span><small>${area} m²</small>`; lb.dataset.room = i
+    lb.setAttribute('aria-label', `Ver foto: ${name}, ${area} metros cuadrados`)
     lb.addEventListener('click', () => openRoom(k, i))
     li.appendChild(lb); $('apRooms').appendChild(li)
   })
@@ -238,25 +250,35 @@ function fillApartment(n) {
 
 function markRoom(id) { $('apRooms').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.room === String(id))) }
 
+let photoOpener = null
 function openPhoto(src, name, id) {
   const im = $('roomImg')
-  const swap = () => { im.src = src; im.alt = name; $('roomCap').textContent = name; photo.classList.add('show'); markRoom(id) }
-  if (photo.classList.contains('show')) { photo.classList.remove('show'); setTimeout(swap, 250) } else swap()
+  if (!photo.classList.contains('show')) photoOpener = document.activeElement
+  const swap = () => { im.src = src; im.alt = name; $('roomCap').textContent = name; photo.classList.add('show'); markRoom(id); $('roomClose').focus({ preventScroll: true }) }
+  if (photo.classList.contains('show')) { photo.classList.remove('show'); setTimeout(swap, 150) } else swap()
 }
 function openRoom(k, i) { const [name, img] = ROOMS[k][i]; openPhoto(`img/${img}.jpg`, name, i) }
-function closeRoom(instant) { photo.classList.remove('show'); markRoom(null); if (instant) $('roomImg').removeAttribute('src') }
+function closeRoom(instant) {
+  const wasOpen = photo.classList.contains('show')
+  photo.classList.remove('show'); markRoom(null)
+  if (instant) { $('roomImg').removeAttribute('src'); return }
+  if (wasOpen && photoOpener && document.contains(photoOpener)) photoOpener.focus({ preventScroll: true })
+}
 $('roomClose').addEventListener('click', () => closeRoom())
 
+let closing = false
 async function backToTower() {
-  if (busy || !current) return
-  busy = true
+  if (closing || !hero.classList.contains('apt')) return
+  closing = true; openToken++
+  busy = true; clearLift()
   view.classList.remove('show')
-  await wait(450)
+  await wait(150)
   view.hidden = true; closeRoom(true)
-  hero.classList.remove('zoom')
-  await wait(300)
-  hero.classList.remove('apt')
-  current = null; busy = false; pinned = false; setHover(null)
+  hero.classList.remove('zoom', 'apt')
+  current = null; busy = false; closing = false; pinned = false; setHover(null)
+  const ok = el => el && el !== document.body && document.contains(el) && !el.closest('#aptView') && el.offsetParent
+  const back = [opener, rail.children[lastFloor - 1], $('fcOpen')].find(ok)
+  if (back) back.focus({ preventScroll: true })
 }
 $('aptBack').addEventListener('click', backToTower)
 $('apSim').addEventListener('click', async () => {
@@ -266,9 +288,28 @@ $('apSim').addEventListener('click', async () => {
   $('simulador').scrollIntoView({ behavior: 'smooth' })
 })
 window.addEventListener('keydown', e => {
-  if (e.key !== 'Escape') return
-  if (photo.classList.contains('show')) closeRoom(); else backToTower()
+  if (e.key === 'Escape') {
+    if (nav.classList.contains('open')) return toggleMenu(false)
+    if (photo.classList.contains('show')) return closeRoom()
+    if (hero.classList.contains('apt')) return backToTower()
+    if (hovered && pinned) { setHover(null); pinned = false }
+    return
+  }
+  // el foco no sale de la vista del apartamento mientras está abierta
+  if (e.key === 'Tab' && hero.classList.contains('apt') && !view.hidden) {
+    const f = [...view.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])')].filter(el => el.offsetParent && !el.closest('.room-photo:not(.show)'))
+    if (!f.length) return
+    const first = f[0], last = f[f.length - 1]
+    if (!view.contains(document.activeElement)) { e.preventDefault(); first.focus() }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+  }
 })
+
+// ─── Piso anterior / siguiente en la ficha ──────────────────────────────────
+function stepFloor(d) { const n = Math.min(N_FLOORS, Math.max(1, (hovered || lastFloor) + d)); pinned = true; clearTimeout(hideT); setHover(n); lastFloor = n }
+$('fcUp').addEventListener('click', () => stepFloor(1))
+$('fcDown').addEventListener('click', () => stepFloor(-1))
 
 // ─── Secciones ──────────────────────────────────────────────────────────────
 Object.entries(TYPES).forEach(([k, t]) => {
@@ -289,13 +330,40 @@ Object.entries(TYPES).forEach(([k, t]) => {
   })
 document.addEventListener('click', e => { const b = e.target.closest('[data-open-floor]'); if (b) openFloor(+b.dataset.openFloor) })
 
-$('visitForm').addEventListener('submit', e => {
+const form = $('visitForm')
+const RULES = {
+  fNombre: [v => v.trim().length >= 2, 'Escribe tu nombre para que el asesor sepa a quién llamar.'],
+  fTel: [v => v.replace(/\D/g, '').length >= 7, 'Escribe un número de al menos 7 dígitos, por ejemplo 300 123 4567.'],
+}
+const touched = new Set()
+function checkField(id, show) {
+  const el = $(id), [ok, msg] = RULES[id], good = ok(el.value), err = $(id.replace('f', 'e'))
+  if (show && !good) { el.setAttribute('aria-invalid', 'true'); err.textContent = msg }
+  else { el.removeAttribute('aria-invalid'); err.textContent = '' }
+  return good
+}
+Object.keys(RULES).forEach(id => {
+  $(id).addEventListener('blur', () => { touched.add(id); checkField(id, true) })
+  $(id).addEventListener('input', () => { if ($(id).getAttribute('aria-invalid')) checkField(id, false) })
+})
+// borrador: se guarda en este navegador y se recupera al volver
+const DRAFT = 'torre-sm-visita'
+try { const d = JSON.parse(localStorage.getItem(DRAFT) || 'null'); if (d) { ['fNombre', 'fTel', 'fMsg'].forEach(id => { if (d[id]) $(id).value = d[id] }); if (d.piso) $('formFloor').value = d.piso } } catch (_) {}
+form.addEventListener('input', () => { try { localStorage.setItem(DRAFT, JSON.stringify({ fNombre: $('fNombre').value, fTel: $('fTel').value, fMsg: $('fMsg').value, piso: $('formFloor').value })) } catch (_) {} })
+form.addEventListener('submit', e => {
   e.preventDefault()
-  const f = new FormData(e.target)
+  const bad = Object.keys(RULES).filter(id => !checkField(id, true))
+  if (bad.length) { $(bad[0]).focus(); return }
+  const f = new FormData(form)
   const txt = `Hola, soy ${f.get('nombre')} (${f.get('tel')}). Quiero agendar una visita a ${PROJECT}, me interesa el piso ${f.get('piso')}. ${f.get('msg') || ''}`
   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt.trim())}`, '_blank', 'noopener')
+  try { localStorage.removeItem(DRAFT) } catch (_) {}
 })
 const nav = $('nav')
+// menú en celular
+function toggleMenu(open) { nav.classList.toggle('open', open); $('menuBtn').setAttribute('aria-expanded', open); $('menuBtn').setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú'); $('menuBtn').textContent = open ? '✕' : '☰'; if (!open) $('menuBtn').focus({ preventScroll: true }) }
+$('menuBtn').addEventListener('click', () => toggleMenu(!nav.classList.contains('open')))
+$('navLinks').addEventListener('click', e => { if (e.target.closest('a') && nav.classList.contains('open')) { nav.classList.remove('open'); $('menuBtn').setAttribute('aria-expanded', false); $('menuBtn').textContent = '☰'; $('menuBtn').setAttribute('aria-label', 'Abrir menú') } })
 window.addEventListener('scroll', () => nav.classList.toggle('solid', window.scrollY > 40), { passive: true })
 
 // ─── Día / noche ────────────────────────────────────────────────────────────
@@ -339,13 +407,11 @@ loadEstado()
 setInterval(loadEstado, 60000)
 
 // ─── Intro: los pisos se iluminan de abajo hacia arriba ─────────────────────
-stage.classList.add('intro')
-stage.addEventListener('animationend', () => stage.classList.remove('intro'), { once: true })
 setTimeout(() => {
   for (let n = 1; n <= N_FLOORS; n++) setTimeout(() => {
-    polys[n].classList.add('sweep'); setTimeout(() => polys[n].classList.remove('sweep'), 380)
-  }, n * 70)
-}, 900)
+    polys[n].classList.add('sweep'); setTimeout(() => polys[n].classList.remove('sweep'), 300)
+  }, n * 10)
+}, 600)
 // precarga de maquetas y fotos
 setTimeout(() => ['maqueta-a', 'maqueta-b', 'maqueta-ph', 'sala', 'cocina', 'alcoba', 'bano', 'balcon', 'estudio', 'terraza', 'torre-dia']
   .forEach(f => { const i = new Image(); i.src = `img/${f}.jpg` }), 1500)
