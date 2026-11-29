@@ -9,11 +9,8 @@ Página aparte, sin relación con el sitio en React. Son solo archivos estático
 
 Las imágenes en `img/` son ilustrativas, generadas con IA (Magnific). Si el proyecto tiene renders reales, reemplázalas con el mismo nombre.
 
-## Maqueta 3D girable
-En la vista del apartamento, el botón **Girar en 3D** carga un modelo 3D real (GLB) de la maqueta de esa tipología, que se gira con el mouse, el dedo o las flechas del teclado.
-- Modelos en `modelos/maqueta-a.glb`, `maqueta-b.glb` y `maqueta-ph.glb` (1,5–1,8 MB cada uno), generados a partir de las maquetas con Higgsfield (SAM 3D).
-- Visor en `visor3d.js` con Three.js (`vendor/`). Solo se descarga cuando alguien pide el 3D.
-- Los muebles salen como textura sobre el piso, no como objetos; la foto de la maqueta sigue siendo la vista principal.
+## Maqueta con efecto 3D
+En computador, la foto de la maqueta se inclina en perspectiva siguiendo el mouse (máximo 7°) y los puntos de los ambientes flotan un poco por encima, para dar sensación de maqueta física. En celular y con "reducir movimiento" activado se queda quieta.
 
 ## Disponibilidad editable (panel)
 - `admin.html` es el panel interno: tocas un piso para cambiar disponible → reservado → vendido, escribes la clave y guardas.

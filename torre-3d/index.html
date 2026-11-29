@@ -12,7 +12,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
 </head>
 <body>
 
@@ -82,15 +81,11 @@
     <div class="apt-view" id="aptView" hidden>
       <div class="apt-stage">
         <div class="apt-frame" id="aptFrame">
-          <img class="apt-img" id="aptImg" alt="Maqueta amoblada del apartamento" />
-          <div class="viewer3d" id="viewer3d" hidden>
-            <p class="viewer-msg" id="viewerMsg" aria-live="polite"></p>
+          <div class="apt-tilt" id="aptTilt">
+            <img class="apt-img" id="aptImg" alt="Maqueta amoblada del apartamento" />
+            <div class="apt-glare" aria-hidden="true"></div>
+            <div class="pins" id="pins"></div>
           </div>
-          <div class="view-toggle" role="group" aria-label="Cómo ver la maqueta">
-            <button id="vFoto" class="on" aria-pressed="true">Ver foto</button>
-            <button id="v3d" aria-pressed="false">Girar en 3D</button>
-          </div>
-          <div class="pins" id="pins"></div>
           <figure class="room-photo" id="roomPhoto">
             <img id="roomImg" alt="" />
             <figcaption><em id="roomCap">Sala y comedor</em></figcaption>

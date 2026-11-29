@@ -226,17 +226,12 @@ p{max-width:70ch}
 .daynight button{border:0;background:none;color:rgba(255,255,255,.8);font-size:14px;font-weight:600;padding:0 16px;min-height:44px;border-radius:999px;transition:background-color var(--m150),color var(--m150)}
 .daynight button.on{background:#f6f2ea;color:var(--ink)}
 
-/* ── Visor 3D de la maqueta ── */
-.view-toggle{position:absolute;z-index:3;top:8px;left:50%;transform:translateX(-50%);display:flex;padding:4px;border-radius:999px;background:rgba(14,19,28,.95);border:1px solid var(--line-d)}
-.view-toggle button{border:0;background:none;color:rgba(255,255,255,.8);font-size:14px;font-weight:600;padding:0 16px;min-height:44px;border-radius:999px;white-space:nowrap;transition:background-color var(--m150),color var(--m150)}
-.view-toggle button.on{background:#f6f2ea;color:var(--ink)}
-.viewer3d{position:absolute;inset:0;z-index:2}
-.viewer3d-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;border-radius:16px}
-.viewer3d-canvas:active{cursor:grabbing}
-.viewer-msg{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:1;font-size:14px;color:rgba(255,255,255,.85);text-shadow:0 1px 8px rgba(0,0,0,.9);white-space:nowrap;pointer-events:none;max-width:none}
-.apt-frame.mode-3d .pins,.apt-frame.mode-3d .apt-img{opacity:0;pointer-events:none}
-.apt-frame.loading-3d .apt-img{opacity:.3}
-.apt-img{transition:opacity var(--m200)}
+/* ── Maqueta con inclinación 3D (sigue al mouse) ── */
+.apt-tilt{position:absolute;inset:0;transform:perspective(1400px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform var(--m300) var(--ease)}
+.apt-frame.tilting .apt-tilt{transition-duration:var(--m100)}
+.apt-tilt .pins{transform:translateZ(36px)}
+.apt-glare{position:absolute;inset:0;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 60% 60% at 50% 50%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 60% 60% at 50% 50%,#000 40%,transparent 100%);background:radial-gradient(circle at var(--gx,50%) var(--gy,35%),rgba(255,234,196,.14),transparent 55%);opacity:0;transition:opacity var(--m200)}
+.apt-frame.tilting .apt-glare{opacity:1}
 
 /* ── Transición: el piso se vuelve maqueta ── */
 .lift{position:absolute;inset:0;z-index:8;pointer-events:none;opacity:0}
@@ -306,5 +301,4 @@ p{max-width:70ch}
   .kpis-dark b{font-size:28px}
 }
 @media (pointer:coarse){.floor-rail{display:none}}
-@media (max-width:767.98px){.view-toggle button{padding:0 12px}.viewer-msg{white-space:normal;text-align:center;width:90%}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.pin{opacity:1;transform:translate(-22px,-50%)}}
