@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Torre Sierra Mar · Grupo Sobrenatural</title>
+  <meta name="description" content="Preventa residencial en Santa Marta. Recorre la torre piso por piso y descubre cada apartamento como maqueta 3D amoblada." />
+  <meta name="theme-color" content="#0b0f1a" />
+  <link rel="icon" href="logo-sobrenatural.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js" } }
+  </script>
+</head>
+<body>
+
+  <!-- ══════════════ NAV ══════════════ -->
+  <header class="nav" id="nav">
+    <a class="brand" href="#top">
+      <span class="brand-mark">SM</span>
+      <span class="brand-name">Sierra Mar <em>· Grupo Sobrenatural</em></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#proyecto">Proyecto</a>
+      <a href="#tipologias">Apartamentos</a>
+      <a href="#penthouse">Penthouse</a>
+      <a href="#amenidades">Amenidades</a>
+    </nav>
+    <a class="btn btn-light btn-sm" href="#visita">Agendar visita</a>
+  </header>
+
+  <!-- ══════════════ HERO 3D ══════════════ -->
+  <section class="hero" id="top">
+    <canvas id="scene"></canvas>
+
+    <div class="hero-copy" id="heroCopy">
+      <p class="eyebrow">Preventa · Santa Marta</p>
+      <h1>Veinte pisos,<br /><em>un solo hogar</em><br />por nivel.</h1>
+      <p class="hero-hint"><span class="pulse"></span><span id="hintText">Pasa el cursor por los pisos de la torre</span></p>
+    </div>
+
+    <!-- Ficha flotante del piso -->
+    <aside class="floor-card" id="floorCard" aria-live="polite">
+      <div class="fc-top">
+        <span class="fc-floor" id="fcFloor">12</span>
+        <span class="fc-status" id="fcStatus">Disponible</span>
+      </div>
+      <p class="fc-name" id="fcName">Apartamento 1201</p>
+      <div class="fc-stats">
+        <div><b id="fcArea">142</b><span>m²</span></div>
+        <div><b id="fcBeds">3</b><span>Hab.</span></div>
+        <div><b id="fcBaths">3</b><span>Baños</span></div>
+      </div>
+      <p class="fc-price" id="fcPrice">Desde $980 M</p>
+      <button class="btn btn-light btn-block" id="fcOpen">Ver maqueta 3D</button>
+    </aside>
+
+    <!-- Selector de pisos (accesible / móvil) -->
+    <div class="floor-rail" id="floorRail" aria-label="Seleccionar piso"></div>
+
+    <!-- ══════════════ VISTA APARTAMENTO ══════════════ -->
+    <div class="apt-ui" id="aptUi" hidden>
+      <button class="btn btn-ghost back" id="aptBack">← Volver a la torre</button>
+      <div class="room-labels" id="roomLabels"></div>
+      <aside class="apt-panel" id="aptPanel">
+        <div class="ap-head">
+          <span class="ap-kicker" id="apKicker">Piso 12</span>
+          <span class="fc-status" id="apStatus">Disponible</span>
+        </div>
+        <h2 id="apName">Apartamento 1201</h2>
+        <div class="ap-stats">
+          <div><b id="apArea">142 m²</b><span>Área</span></div>
+          <div><b id="apBeds">3</b><span>Habitaciones</span></div>
+          <div><b id="apBaths">3</b><span>Baños</span></div>
+        </div>
+        <p class="ap-price" id="apPrice">Desde $980 M</p>
+        <p class="ap-desc" id="apDesc"></p>
+        <ul class="ap-rooms" id="apRooms"></ul>
+        <div class="ap-actions">
+          <a class="btn btn-light" id="apWhats" target="_blank" rel="noopener">Separar por WhatsApp</a>
+          <button class="btn btn-ghost" id="apReset">Vista general</button>
+        </div>
+      </aside>
+      <p class="apt-hint">Arrastra para girar · pellizca o usa la rueda para acercar</p>
+    </div>
+
+    <div class="fade" id="fade"></div>
+    <div class="loader" id="loader"><span></span>Construyendo la torre…</div>
+  </section>
+
+  <!-- ══════════════ PROYECTO ══════════════ -->
+  <section class="sec light" id="proyecto">
+    <div class="wrap two">
+      <div>
+        <p class="eyebrow dark">El proyecto</p>
+        <h2 class="display">Veinte pisos entre la <em>Sierra Nevada</em> y el mar Caribe, con la sala orientada <em>a la brisa.</em></h2>
+      </div>
+      <div class="lead">
+        <p>Sierra Mar es una torre residencial de un apartamento por piso. Cada nivel tiene cuatro fachadas libres, balcón corrido y vista abierta hacia la bahía de Santa Marta.</p>
+        <div class="kpis">
+          <div><b>20</b><span>Pisos</span></div>
+          <div><b>1</b><span>Apto por piso</span></div>
+          <div><b>142–260</b><span>m² construidos</span></div>
+          <div><b>2028</b><span>Entrega</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ TIPOLOGÍAS ══════════════ -->
+  <section class="sec light alt" id="tipologias">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow dark">Apartamentos</p>
+        <h2 class="display">Elige tu <em>tipología</em></h2>
+      </div>
+      <div class="types" id="types"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════ PENTHOUSE ══════════════ -->
+  <section class="sec dark" id="penthouse">
+    <div class="wrap two">
+      <div class="ph-img"><img id="phImg" alt="Maqueta 3D del penthouse" /></div>
+      <div>
+        <p class="eyebrow">Piso 20</p>
+        <h2 class="display">El <em>penthouse</em></h2>
+        <p class="lead-dark">260 m² en el último nivel, con terraza privada, piscina propia y la vista más alta de la torre. Solo hay uno.</p>
+        <div class="kpis kpis-dark">
+          <div><b>260</b><span>m²</span></div>
+          <div><b>3+1</b><span>Hab. + estudio</span></div>
+          <div><b>Piscina</b><span>Privada</span></div>
+        </div>
+        <button class="btn btn-light" data-open-floor="20">Ver penthouse en 3D</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ AMENIDADES ══════════════ -->
+  <section class="sec light" id="amenidades">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow dark">Zonas comunes</p>
+        <h2 class="display">Vivir <em>sin salir</em> de casa</h2>
+      </div>
+      <div class="amen">
+        <article><span class="ico">◐</span><h3>Lobby a doble altura</h3><p>Recepción 24 h y sala de espera con luz natural.</p></article>
+        <article><span class="ico">≋</span><h3>Piscina en terraza</h3><p>Borde infinito sobre el basamento, con zona húmeda.</p></article>
+        <article><span class="ico">▲</span><h3>Gimnasio</h3><p>Equipado y con vista hacia la Sierra Nevada.</p></article>
+        <article><span class="ico">✦</span><h3>Coworking</h3><p>Salas privadas y fibra óptica para trabajar desde casa.</p></article>
+        <article><span class="ico">⌂</span><h3>Parqueadero privado</h3><p>Dos cupos por apartamento y depósito.</p></article>
+        <article><span class="ico">☼</span><h3>Energía solar</h3><p>Paneles para zonas comunes y menor costo de administración.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ VISITA ══════════════ -->
+  <section class="sec light alt" id="visita">
+    <div class="wrap two">
+      <div>
+        <p class="eyebrow dark">Sala de ventas</p>
+        <h2 class="display">Agenda una <em>visita</em> al apartamento modelo.</h2>
+        <p class="lead">Un asesor de Grupo Sobrenatural te acompaña en el recorrido y te explica planes de pago desde planos.</p>
+      </div>
+      <form class="form" id="visitForm">
+        <label>Nombre<input name="nombre" required autocomplete="name" /></label>
+        <label>Teléfono<input name="tel" required inputmode="tel" autocomplete="tel" /></label>
+        <label>Piso de interés
+          <select name="piso" id="formFloor"></select>
+        </label>
+        <label>Mensaje<textarea name="msg" rows="3" placeholder="Me interesa conocer planes de pago…"></textarea></label>
+        <button class="btn btn-dark btn-block" type="submit">Enviar por WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <span class="foot-name">Sierra Mar</span>
+      <span>Grupo Sobrenatural Inmobiliaria · Santa Marta, Magdalena</span>
+      <span class="muted">Imágenes y maquetas ilustrativas. Áreas y precios sujetos a cambio.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
