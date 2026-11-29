@@ -12,11 +12,11 @@ const N_FLOORS = 18
 
 // Precio base en millones de COP; sube 1,2 % por piso dentro de cada tipología
 const TYPES = {
-  A:  { label: 'Tipo A', floors: [1, 13], area: 142, beds: 3, baths: 3, base: 980, img: 'img/maqueta-a.jpg',
+  A:  { label: 'Tipo A', floors: [1, 13], area: 142, beds: 3, baths: 3, base: 980, img: 'img/maqueta-a.jpg', glb: 'modelos/maqueta-a.glb',
         desc: 'Sala y comedor abiertos hacia el balcón corrido, cocina con isla y tres alcobas.' },
-  B:  { label: 'Tipo B', floors: [14, 17], area: 168, beds: 2, baths: 3, base: 1290, img: 'img/maqueta-b.jpg',
+  B:  { label: 'Tipo B', floors: [14, 17], area: 168, beds: 2, baths: 3, base: 1290, img: 'img/maqueta-b.jpg', glb: 'modelos/maqueta-b.glb',
         desc: 'Pisos altos con estudio independiente, vestier en la alcoba principal y vista despejada a la bahía.' },
-  PH: { label: 'Penthouse', floors: [18, 18], area: 260, beds: 3, baths: 4, base: 2450, img: 'img/maqueta-ph.jpg',
+  PH: { label: 'Penthouse', floors: [18, 18], area: 260, beds: 3, baths: 4, base: 2450, img: 'img/maqueta-ph.jpg', glb: 'modelos/maqueta-ph.glb',
         desc: 'Último nivel con terraza privada, piscina propia, pérgola y estudio. Solo hay uno.' },
 }
 // Ambientes: [nombre, foto, x, y (px sobre la maqueta de 1152×864), m²]
@@ -224,7 +224,7 @@ function fillApartment(n) {
   const msg = `Hola, me interesa el ${aptName(n)} (piso ${n}) de ${PROJECT}. ¿Me pueden dar más información?`
   $('apWhats').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`
   pins.innerHTML = ''; $('apRooms').innerHTML = ''
-  closeRoom(true)
+  closeRoom(true); setView('foto')
   { // vista desde el piso
     const foto = VISTAS.find(([max]) => n <= max)[1]
     const li = document.createElement('li'), lb = document.createElement('button')
@@ -266,6 +266,35 @@ function closeRoom(instant) {
 }
 $('roomClose').addEventListener('click', () => closeRoom())
 
+// ─── Foto / 3D ──────────────────────────────────────────────────────────────
+let visor = null, viewMode = 'foto'
+const frame = $('aptFrame'), v3dBox = $('viewer3d'), vMsg = $('viewerMsg')
+async function setView(mode) {
+  viewMode = mode
+  $('vFoto').classList.toggle('on', mode === 'foto'); $('vFoto').setAttribute('aria-pressed', mode === 'foto')
+  $('v3d').classList.toggle('on', mode === '3d'); $('v3d').setAttribute('aria-pressed', mode === '3d')
+  if (mode === 'foto') {
+    frame.classList.remove('mode-3d', 'loading-3d'); v3dBox.hidden = true; vMsg.textContent = ''
+    if (visor) visor.hide()
+    return
+  }
+  closeRoom()
+  frame.classList.add('loading-3d'); v3dBox.hidden = false; vMsg.textContent = 'Cargando la maqueta 3D…'
+  try {
+    visor = visor || await import('./visor3d.js')
+    const ok = await visor.show(v3dBox, TYPES[typeOf(current || lastFloor)].glb, { reduceMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches })
+    if (!ok || viewMode !== '3d') return
+    frame.classList.remove('loading-3d'); frame.classList.add('mode-3d')
+    vMsg.textContent = canHover ? 'Arrastra para girar · rueda para acercar' : 'Desliza para girar · pellizca para acercar'
+  } catch (_) {
+    frame.classList.remove('loading-3d', 'mode-3d'); v3dBox.hidden = false
+    vMsg.textContent = 'La maqueta 3D no cargó. Revisa la conexión y elige Girar en 3D otra vez.'
+    viewMode = 'foto'; $('vFoto').classList.add('on'); $('v3d').classList.remove('on'); $('v3d').setAttribute('aria-pressed', false); $('vFoto').setAttribute('aria-pressed', true)
+  }
+}
+$('vFoto').addEventListener('click', () => setView('foto'))
+$('v3d').addEventListener('click', () => setView('3d'))
+
 let closing = false
 async function backToTower() {
   if (closing || !hero.classList.contains('apt')) return
@@ -273,7 +302,7 @@ async function backToTower() {
   busy = true; clearLift()
   view.classList.remove('show')
   await wait(150)
-  view.hidden = true; closeRoom(true)
+  view.hidden = true; closeRoom(true); setView('foto')
   hero.classList.remove('zoom', 'apt')
   current = null; busy = false; closing = false; pinned = false; setHover(null)
   const ok = el => el && el !== document.body && document.contains(el) && !el.closest('#aptView') && el.offsetParent
