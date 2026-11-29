@@ -21,6 +21,9 @@ Calcula separación, cuota inicial en cuotas mensuales hasta la entrega y la cuo
 Los valores por defecto (fecha de entrega `ENTREGA`, 30 % de cuota inicial, tasa 12,5 % E.A.) están en `app.js` e `index.html`.
 
 ## Ver en local
+**En Windows, lo más fácil:** doble clic en `ABRIR-PAGINA.bat`. Levanta un servidor local con PowerShell (incluido en Windows) en http://localhost:8080 y abre el navegador. Deja abierta la ventana negra mientras uses la página.
+
+Alternativa con Python:
 ```bash
 cd torre-3d
 python -m http.server 8080   # abrir http://localhost:8080
