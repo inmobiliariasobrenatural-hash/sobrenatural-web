@@ -1,22 +1,27 @@
-# Torre 3D: landing de preventa (independiente)
+# Torre Sierra Mar: landing de preventa (independiente)
 
-Página aparte, sin relación con el sitio en React. Son solo archivos estáticos: HTML, CSS y JS con Three.js incluido en `vendor/`, así que no hace falta `npm` ni compilar nada.
+Página aparte, sin relación con el sitio en React. Son solo archivos estáticos (HTML, CSS, JS e imágenes): no hace falta `npm` ni compilar.
+
+## Cómo funciona
+1. Foto de la torre de noche (`img/torre.jpg`) con los 18 pisos dibujados encima como zonas interactivas (SVG).
+2. Al pasar el cursor o tocar un piso aparece su ficha; al hacer clic, la torre hace zoom a la maqueta amoblada de su tipología.
+3. Los puntos sobre la maqueta abren la foto de cada ambiente.
+
+Las imágenes en `img/` son ilustrativas, generadas con IA (Magnific). Si el proyecto tiene renders reales, reemplázalas con el mismo nombre.
 
 ## Ver en local
 ```bash
 cd torre-3d
-python -m http.server 8080   # luego abrir http://localhost:8080
+python -m http.server 8080   # abrir http://localhost:8080
 ```
-(Hay que abrirla con un servidor; con doble clic al `index.html` no carga los módulos.)
 
 ## Publicar en Hostinger
-Sube la carpeta `torre-3d/` completa por FTP, por ejemplo a `public_html/torre-3d/`.
-Queda en `https://tudominio.com/torre-3d/`.
+Sube la carpeta `torre-3d/` completa a `public_html/torre-3d/`.
 Enlace directo a un piso: `.../torre-3d/?piso=12`
 
-## Qué editar
-Todo está al inicio de `app.js`:
+## Qué editar (inicio de `app.js`)
 - `WHATSAPP`, `PROJECT`, `N_FLOORS`
-- `TYPES`: área, habitaciones, baños, precio base y descripción por tipología
+- `TYPES`: área, habitaciones, baños, precio base, descripción e imagen de la maqueta
+- `ROOMS`: ambientes de cada maqueta (nombre, foto y posición del punto)
 - `SOLD` / `HOLD`: pisos vendidos o reservados
-Los textos de las secciones están en `index.html`.
+- `XS`, `TOP`, `BOT`: calibración de los pisos sobre la foto; ajústalos si cambias `torre.jpg`
