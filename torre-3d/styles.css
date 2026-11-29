@@ -307,4 +307,4 @@ p{max-width:70ch}
 }
 @media (pointer:coarse){.floor-rail{display:none}}
 @media (max-width:767.98px){.view-toggle button{padding:0 12px}.viewer-msg{white-space:normal;text-align:center;width:90%}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.pin{opacity:1;transform:translate(-22px,-50%)}}
