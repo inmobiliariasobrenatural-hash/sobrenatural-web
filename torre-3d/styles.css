@@ -90,15 +90,15 @@ button{font:inherit;cursor:pointer}
 .floor-rail button.sold{text-decoration:line-through;opacity:.6}
 
 /* ── Transición torre → maqueta ── */
-.hero.apt .hero-copy,.hero.apt .floor-rail,.hero.apt .floor-card,.hero.apt .hero-shade{opacity:0;pointer-events:none}
-.hero.zoom .stage{filter:blur(6px) brightness(.5);opacity:0}
+.hero.apt .hero-copy,.hero.apt .floor-rail,.hero.apt .floor-card,.hero.apt .hero-shade,.hero.apt .daynight{opacity:0;pointer-events:none}
+.hero.zoom .stage{filter:blur(8px) brightness(.3);transform:scale(1.04)}
 
 /* ── Vista del apartamento ── */
 .apt-view{position:absolute;inset:0;z-index:6;background:radial-gradient(120% 90% at 40% 50%,#0f1620 0%,#0a0f16 60%,#070a10 100%);opacity:0;transition:opacity .6s}
 .apt-view.show{opacity:1}
 .apt-view[hidden]{display:none}
 .apt-stage{position:absolute;inset:70px 360px 20px 20px;display:grid;place-items:center}
-.apt-frame{position:relative;aspect-ratio:4/3;width:min(100%,calc((100svh - 90px) * 4 / 3));transform:scale(.86) translateY(20px);opacity:0;transition:transform 1.1s var(--ease),opacity .9s}
+.apt-frame{position:relative;aspect-ratio:4/3;width:min(100%,calc((100svh - 90px) * 4 / 3));transform:perspective(1100px) rotateX(38deg) rotateZ(-10deg) scale(.62);opacity:0;transition:transform 1.2s var(--ease),opacity .7s}
 .apt-view.show .apt-frame{transform:none;opacity:1}
 .apt-img{width:100%;height:100%;object-fit:cover;-webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 72%,transparent 100%)}
 .pins{position:absolute;inset:0}
@@ -200,7 +200,49 @@ button{font:inherit;cursor:pointer}
 .muted{color:rgba(255,255,255,.4)}
 
 /* ── Responsive ── */
+/* ── Día / noche ── */
+.tower-img.day{opacity:0;transition:opacity 1.2s ease}
+.hero.is-day .tower-img.day{opacity:1}
+.daynight{position:absolute;z-index:4;top:80px;right:clamp(10px,2.5vw,28px);display:flex;padding:3px;border-radius:999px;background:rgba(10,14,22,.6);border:1px solid var(--line-d);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:opacity .4s}
+.daynight button{border:0;background:none;color:rgba(255,255,255,.75);font-size:12px;font-weight:600;padding:7px 12px;border-radius:999px;transition:all .2s}
+.daynight button.on{background:#f6f2ea;color:var(--ink)}
+.daynight button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ── Transición: el piso se vuelve maqueta ── */
+.lift{position:absolute;inset:0;z-index:8;pointer-events:none;opacity:0}
+.lift.on{opacity:1}
+.lift img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:drop-shadow(0 0 18px rgba(244,201,131,.9)) brightness(1.15)}
+.lift.go{transition:transform 1.05s cubic-bezier(.6,0,.2,1),opacity .45s .75s}
+.lift.go.out{opacity:0}
+
+/* ── Simulador ── */
+.sim-sec{background:radial-gradient(90% 120% at 100% 0%,#1a2233 0%,var(--night-2) 55%)}
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px);align-items:start}
+.sim-in{display:flex;flex-direction:column;gap:18px}
+.sim-in label{display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:600;color:rgba(255,255,255,.75)}
+.sim-in label b{color:var(--gold)}
+.sim-in select,.sim-in input[type=number]{font:inherit;font-size:15px;color:#fff;background:rgba(255,255,255,.05);border:1px solid var(--line-d);border-radius:12px;padding:12px 14px;width:100%;outline:none;font-variant-numeric:tabular-nums}
+.sim-in select option{color:#111}
+.sim-in select:focus,.sim-in input:focus{border-color:var(--gold)}
+.sim-in .field{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px solid var(--line-d);border-radius:12px;padding:0 14px}
+.sim-in .field input{border:0;background:none;padding:12px 0;min-width:0}
+.sim-in .field span{color:rgba(255,255,255,.5);font-weight:500;font-size:13px}
+.sim-in input[type=range]{accent-color:var(--gold);width:100%}
+.two-in{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sim-out{border-radius:22px;padding:26px;background:rgba(255,255,255,.04);border:1px solid var(--line-d)}
+.sim-apt{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.sim-price{font-family:var(--serif);font-size:clamp(38px,4.6vw,56px);line-height:1.05;margin:6px 0 16px;font-variant-numeric:tabular-nums}
+.sim-rows{margin-bottom:20px}
+.sim-rows div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line-d);font-size:14px}
+.sim-rows dt{color:rgba(255,255,255,.65)}
+.sim-rows dd{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.sim-rows div.hi dd{color:var(--gold);font-size:17px}
+.sim-note{margin-top:12px;font-size:12px;line-height:1.5;color:rgba(255,255,255,.45)}
+.ap-rooms button.view-item{color:var(--gold)}
+.ap-rooms button.view-item::before{background:var(--gold)}
+
 @media (max-width:1000px){
+  .sim{grid-template-columns:1fr}
   .nav-links{display:none}
   .two{grid-template-columns:1fr}
   .types{grid-template-columns:1fr}
@@ -228,6 +270,9 @@ button{font:inherit;cursor:pointer}
   .pin span{font-size:11px;padding:4px 8px}
   .room-photo figcaption{left:14px;bottom:10px}
   .room-close{top:10px;right:10px}
+  .daynight{top:72px;right:8px}
+  .daynight button{padding:6px 9px;font-size:11px}
+  .two-in{grid-template-columns:1fr}
   .amen{grid-template-columns:1fr}
   .kpis-dark b{font-size:28px}
 }

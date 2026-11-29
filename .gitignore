@@ -50,3 +50,6 @@ vite.config.js.timestamp-*
 .env
 .env.local
 .env.*.local
+
+# Estado de disponibilidad guardado por el panel en el servidor
+torre-3d/estado.json

@@ -26,6 +26,7 @@
       <a href="#tipologias">Apartamentos</a>
       <a href="#interiores">Interiores</a>
       <a href="#penthouse">Penthouse</a>
+      <a href="#simulador">Simulador</a>
     </nav>
     <a class="btn btn-light btn-sm" href="#visita">Agendar visita</a>
   </header>
@@ -34,9 +35,16 @@
   <section class="hero" id="top">
     <div class="stage" id="stage">
       <img class="tower-img" src="img/torre.jpg" alt="Torre Sierra Mar de noche" />
+      <img class="tower-img day" src="img/torre-dia.jpg" alt="Torre Sierra Mar de día" />
       <svg class="floors" id="floorsSvg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
     </div>
     <div class="hero-shade"></div>
+    <div class="lift" id="lift" aria-hidden="true"></div>
+
+    <div class="daynight" role="group" aria-label="Ver la torre de día o de noche">
+      <button id="btnNoche" class="on" aria-pressed="true">☾ Noche</button>
+      <button id="btnDia" aria-pressed="false">☀ Día</button>
+    </div>
 
     <div class="hero-copy" id="heroCopy">
       <p class="eyebrow">Preventa · Santa Marta</p>
@@ -91,6 +99,7 @@
         <ul class="ap-rooms" id="apRooms"></ul>
         <div class="ap-actions">
           <a class="btn btn-light" id="apWhats" target="_blank" rel="noopener">Separar por WhatsApp</a>
+          <button class="btn btn-ghost" id="apSim">Simular pagos de este piso</button>
         </div>
       </aside>
     </div>
@@ -169,6 +178,53 @@
         <article><span class="ico">✦</span><h3>Coworking</h3><p>Salas privadas y fibra óptica para trabajar desde casa.</p></article>
         <article><span class="ico">⌂</span><h3>Parqueadero privado</h3><p>Dos cupos por apartamento y depósito.</p></article>
         <article><span class="ico">☼</span><h3>Energía solar</h3><p>Paneles para zonas comunes y menor costo de administración.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SIMULADOR ══════════════ -->
+  <section class="sec dark sim-sec" id="simulador">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Plan de pagos</p>
+        <h2 class="display">Simula tu <em>inversión</em> desde planos</h2>
+      </div>
+      <div class="sim">
+        <form class="sim-in" id="simForm" onsubmit="return false">
+          <label for="simPiso">Piso
+            <select id="simPiso"></select>
+          </label>
+          <label for="simSep">Separación
+            <span class="field"><span>$</span><input id="simSep" type="number" min="0" step="1" value="10" inputmode="numeric" /><span>millones</span></span>
+          </label>
+          <label for="simIni"><span>Cuota inicial: <b id="simIniTxt">30 %</b></span>
+            <input id="simIni" type="range" min="20" max="50" step="5" value="30" />
+          </label>
+          <label for="simMeses">Meses para pagar la cuota inicial
+            <input id="simMeses" type="number" min="1" max="60" step="1" inputmode="numeric" />
+          </label>
+          <div class="two-in">
+            <label for="simTasa">Tasa del crédito (E.A.)
+              <span class="field"><input id="simTasa" type="number" min="1" max="30" step="0.1" value="12.5" inputmode="decimal" /><span>%</span></span>
+            </label>
+            <label for="simPlazo">Plazo del crédito
+              <select id="simPlazo"><option value="10">10 años</option><option value="15">15 años</option><option value="20" selected>20 años</option></select>
+            </label>
+          </div>
+        </form>
+        <div class="sim-out" aria-live="polite">
+          <p class="sim-apt" id="simApt">Apartamento 801 · Tipo A</p>
+          <p class="sim-price" id="simPrecio">$1.060.000.000</p>
+          <dl class="sim-rows">
+            <div><dt>Separación</dt><dd id="simRSep"></dd></div>
+            <div><dt>Cuota inicial total</dt><dd id="simRIni"></dd></div>
+            <div class="hi"><dt>Cuota mensual hasta la entrega</dt><dd id="simRMes"></dd></div>
+            <div><dt>Saldo a financiar en la entrega</dt><dd id="simRSaldo"></dd></div>
+            <div class="hi"><dt>Cuota estimada del crédito</dt><dd id="simRCred"></dd></div>
+          </dl>
+          <a class="btn btn-light btn-block" id="simWhats" target="_blank" rel="noopener">Enviar esta simulación por WhatsApp</a>
+          <p class="sim-note">Cálculo de referencia. La cuota del crédito depende del banco, la tasa y tu perfil; no incluye seguros.</p>
+        </div>
       </div>
     </div>
   </section>

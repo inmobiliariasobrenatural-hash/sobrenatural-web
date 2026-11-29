@@ -22,17 +22,23 @@ const TYPES = {
 // Ambientes: [nombre, foto, x, y (px sobre la maqueta de 1152×864), m²]
 const ROOMS = {
   A: [['Sala y comedor', 'sala', 330, 600, 48], ['Cocina', 'cocina', 860, 450, 22], ['Alcoba principal', 'alcoba', 700, 300, 24],
-      ['Baño principal', 'bano', 555, 300, 9], ['Alcoba 2', 'alcoba', 230, 400, 16], ['Alcoba 3', 'alcoba', 425, 375, 13],
-      ['Baño 2', 'bano', 850, 245, 6], ['Balcón', 'balcon', 610, 185, 28]],
+      ['Baño principal', 'bano', 555, 300, 9], ['Alcoba 2', 'alcoba2', 230, 400, 16], ['Alcoba 3', 'alcoba3', 425, 375, 13],
+      ['Baño 2', 'bano2', 850, 245, 6], ['Balcón', 'balcon', 610, 185, 28]],
   B: [['Sala', 'sala', 400, 330, 52], ['Cocina', 'cocina', 620, 385, 20], ['Alcoba principal', 'alcoba', 700, 225, 26],
-      ['Vestier y baño', 'bano', 880, 410, 14], ['Estudio', 'estudio', 650, 560, 14], ['Alcoba 2', 'alcoba', 440, 530, 18],
+      ['Vestier y baño', 'bano', 880, 410, 14], ['Estudio', 'estudio', 650, 560, 14], ['Alcoba 2', 'alcoba2', 440, 530, 18],
       ['Balcón', 'balcon', 320, 210, 30]],
-  PH: [['Sala', 'sala', 250, 345, 46], ['Comedor', 'sala', 620, 330, 22], ['Cocina', 'cocina', 440, 450, 24],
-       ['Alcoba principal', 'alcoba', 735, 350, 30], ['Alcoba 2', 'alcoba', 500, 535, 18], ['Estudio', 'estudio', 600, 440, 12],
+  PH: [['Sala', 'sala', 250, 345, 46], ['Comedor', 'comedor', 620, 330, 22], ['Cocina', 'cocina', 440, 450, 24],
+       ['Alcoba principal', 'alcoba', 735, 350, 30], ['Alcoba 2', 'alcoba2', 500, 535, 18], ['Estudio', 'estudio', 600, 440, 12],
        ['Baño principal', 'bano', 440, 225, 12], ['Terraza y piscina', 'terraza', 870, 520, 90]],
 }
-const SOLD = new Set([2, 4, 7, 9, 11])
-const HOLD = new Set([5, 13])
+// Disponibilidad por defecto; si existe estado.php (Hostinger) se reemplaza por lo que guarde el panel admin.html
+let SOLD = new Set([2, 4, 7, 9, 11])
+let HOLD = new Set([5, 13])
+const ESTADO_URL = 'estado.php'
+
+// Plan de pagos
+const ENTREGA = new Date(2028, 5, 30)   // fecha estimada de entrega
+const VISTAS = [[6, 'vista-baja'], [12, 'vista-media'], [99, 'vista-alta']] // hasta piso N → foto
 
 // Calibración de los pisos sobre img/torre.jpg (1280×720)
 const IMG_W = 1280, IMG_H = 720
@@ -139,6 +145,24 @@ for (let n = 1; n <= N_FLOORS; n++) {
   b.addEventListener('click', () => { if (!canHover && hovered !== n) { setHover(n); pinned = true } else openFloor(n) })
   rail.appendChild(b)
   const o = document.createElement('option'); o.value = n; o.textContent = `Piso ${n} · ${aptName(n)}`; $('formFloor').appendChild(o)
+  const so = document.createElement('option'); so.value = n; $('simPiso').appendChild(so)
+}
+function refreshStatus() {
+  rail.querySelectorAll('button').forEach((b, i) => { const n = i + 1; b.classList.toggle('sold', statusOf(n) === 'sold'); b.title = `Piso ${n} · ${STATUS_TXT[statusOf(n)]}` })
+  ;[...$('simPiso').options].forEach(o => { const n = +o.value; o.textContent = `Piso ${n} · ${aptName(n)}${statusOf(n) === 'ok' ? '' : ' (' + STATUS_TXT[statusOf(n)].toLowerCase() + ')'}` })
+  if (hovered) { const h = hovered; hovered = null; setHover(h) }
+  if (current) fillStatus($('apStatus'), current)
+  if (typeof simulate === 'function') simulate()
+}
+async function loadEstado() {
+  try {
+    const r = await fetch(ESTADO_URL, { cache: 'no-store' })
+    if (!r.ok || !(r.headers.get('content-type') || '').includes('json')) return
+    const d = await r.json()
+    if (!d || !Array.isArray(d.vendidos)) return
+    SOLD = new Set(d.vendidos.map(Number)); HOLD = new Set((d.reservados || []).map(Number))
+    refreshStatus()
+  } catch (_) { /* sin servidor PHP: se quedan los valores por defecto */ }
 }
 window.addEventListener('resize', placeCard)
 
@@ -149,17 +173,33 @@ async function openFloor(n) {
   if (busy || current) return
   if (window.scrollY > 10) { window.scrollTo({ top: 0, behavior: 'smooth' }); await wait(650) }
   busy = true; setHover(n); card.classList.remove('show')
-  const [ox, oy] = toScreen((XS[0] + XS[2]) / 2, floorCenterY(n))
-  stage.style.transformOrigin = `${ox}px ${oy}px`
-  stage.style.transform = 'scale(2.8)'
-  hero.classList.add('apt')
-  await wait(420)
-  hero.classList.add('zoom')
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  // 1. recorta la franja del piso de la foto
+  const pts = polys[n].getAttribute('points').split(' ').map(p => toScreen(...p.split(',').map(Number)))
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1])
+  const fx = (Math.min(...xs) + Math.max(...xs)) / 2, fy = (Math.min(...ys) + Math.max(...ys)) / 2, fw = Math.max(...xs) - Math.min(...xs)
+  const lift = $('lift')
+  lift.className = 'lift'; lift.style.transform = ''
+  lift.innerHTML = `<img src="${isDay ? 'img/torre-dia.jpg' : 'img/torre.jpg'}" alt="" />`
+  lift.style.clipPath = `polygon(${pts.map(p => p[0].toFixed(1) + 'px ' + p[1].toFixed(1) + 'px').join(',')})`
+  lift.style.transformOrigin = `${fx}px ${fy}px`
+  lift.classList.add('on')
+  hero.classList.add('apt', 'zoom')
   fillApartment(n)
   view.hidden = false
-  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))
+  await wait(reduce ? 0 : 380)
+  // 2. la franja vuela al centro, se inclina y crece como una losa vista desde arriba
+  const fr = $('aptFrame').getBoundingClientRect(), hr = hero.getBoundingClientRect()
+  const cx = fr.left - hr.left + fr.width / 2, cy = fr.top - hr.top + fr.height / 2
+  const sc = (fr.width * 0.62) / fw
+  lift.classList.add('go')
+  lift.style.transform = `translate(${cx - fx}px, ${cy - fy}px) perspective(1100px) rotateX(58deg) rotateZ(-24deg) scale(${sc})`
+  lift.classList.add('out')
+  await wait(reduce ? 0 : 720)
+  // 3. aparece la maqueta en el mismo lugar
   view.classList.add('show')
   await wait(700)
+  lift.className = 'lift'; lift.innerHTML = ''; lift.style.transform = ''
   current = n; busy = false
 }
 
@@ -175,6 +215,14 @@ function fillApartment(n) {
   $('apWhats').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`
   pins.innerHTML = ''; $('apRooms').innerHTML = ''
   closeRoom(true)
+  { // vista desde el piso
+    const foto = VISTAS.find(([max]) => n <= max)[1]
+    const li = document.createElement('li'), lb = document.createElement('button')
+    lb.className = 'view-item'; lb.dataset.room = 'vista'
+    lb.innerHTML = `<span>Vista desde el piso ${n}</span><small>${n >= 13 ? 'Panorámica' : n >= 7 ? 'Bahía' : 'Ciudad y mar'}</small>`
+    lb.addEventListener('click', () => openPhoto(`img/${foto}.jpg`, `Vista desde el piso ${n}`, 'vista'))
+    li.appendChild(lb); $('apRooms').appendChild(li)
+  }
   ROOMS[k].forEach(([name, img, x, y, area], i) => {
     const b = document.createElement('button'); b.className = 'pin'
     b.style.left = (x / 1152 * 100) + '%'; b.style.top = (y / 864 * 100) + '%'
@@ -188,15 +236,15 @@ function fillApartment(n) {
   })
 }
 
-function markRoom(i) { $('apRooms').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.room === i)) }
+function markRoom(id) { $('apRooms').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.room === String(id))) }
 
-function openRoom(k, i) {
-  const [name, img] = ROOMS[k][i]
+function openPhoto(src, name, id) {
   const im = $('roomImg')
-  const swap = () => { im.src = `img/${img}.jpg`; im.alt = name; $('roomCap').textContent = name; photo.classList.add('show'); markRoom(i) }
+  const swap = () => { im.src = src; im.alt = name; $('roomCap').textContent = name; photo.classList.add('show'); markRoom(id) }
   if (photo.classList.contains('show')) { photo.classList.remove('show'); setTimeout(swap, 250) } else swap()
 }
-function closeRoom(instant) { photo.classList.remove('show'); markRoom(-1); if (instant) $('roomImg').removeAttribute('src') }
+function openRoom(k, i) { const [name, img] = ROOMS[k][i]; openPhoto(`img/${img}.jpg`, name, i) }
+function closeRoom(instant) { photo.classList.remove('show'); markRoom(null); if (instant) $('roomImg').removeAttribute('src') }
 $('roomClose').addEventListener('click', () => closeRoom())
 
 async function backToTower() {
@@ -206,12 +254,17 @@ async function backToTower() {
   await wait(450)
   view.hidden = true; closeRoom(true)
   hero.classList.remove('zoom')
-  stage.style.transform = ''
-  await wait(500)
+  await wait(300)
   hero.classList.remove('apt')
   current = null; busy = false; pinned = false; setHover(null)
 }
 $('aptBack').addEventListener('click', backToTower)
+$('apSim').addEventListener('click', async () => {
+  const n = current
+  await backToTower()
+  $('simPiso').value = n; simulate()
+  $('simulador').scrollIntoView({ behavior: 'smooth' })
+})
 window.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return
   if (photo.classList.contains('show')) closeRoom(); else backToTower()
@@ -245,6 +298,46 @@ $('visitForm').addEventListener('submit', e => {
 const nav = $('nav')
 window.addEventListener('scroll', () => nav.classList.toggle('solid', window.scrollY > 40), { passive: true })
 
+// ─── Día / noche ────────────────────────────────────────────────────────────
+let isDay = false
+function setDay(d) {
+  isDay = d; hero.classList.toggle('is-day', d)
+  $('btnDia').classList.toggle('on', d); $('btnNoche').classList.toggle('on', !d)
+  $('btnDia').setAttribute('aria-pressed', d); $('btnNoche').setAttribute('aria-pressed', !d)
+}
+$('btnDia').addEventListener('click', e => { e.stopPropagation(); setDay(true) })
+$('btnNoche').addEventListener('click', e => { e.stopPropagation(); setDay(false) })
+
+// ─── Simulador de pagos ─────────────────────────────────────────────────────
+const cop = v => '$' + Math.round(v).toLocaleString('es-CO')
+const mesesHastaEntrega = () => { const h = new Date(); return Math.max(1, (ENTREGA.getFullYear() - h.getFullYear()) * 12 + ENTREGA.getMonth() - h.getMonth()) }
+$('simMeses').value = mesesHastaEntrega()
+$('simPiso').value = 8
+function simulate() {
+  const n = +$('simPiso').value || 1, t = TYPES[typeOf(n)]
+  const precio = priceOf(n) * 1e6
+  const sep = Math.max(0, +$('simSep').value || 0) * 1e6
+  const pct = +$('simIni').value, meses = Math.max(1, Math.round(+$('simMeses').value || 1))
+  const ini = precio * pct / 100, mensual = Math.max(0, ini - sep) / meses, saldo = precio - ini
+  const ea = Math.max(0, +$('simTasa').value || 0) / 100, nPag = +$('simPlazo').value * 12
+  const im = Math.pow(1 + ea, 1 / 12) - 1
+  const cuota = im > 0 ? saldo * im / (1 - Math.pow(1 + im, -nPag)) : saldo / nPag
+  $('simIniTxt').textContent = pct + ' %'
+  $('simApt').textContent = `${aptName(n)} · ${t.label} · ${STATUS_TXT[statusOf(n)]}`
+  $('simPrecio').textContent = cop(precio)
+  $('simRSep').textContent = cop(sep)
+  $('simRIni').textContent = `${cop(ini)} (${pct} %)`
+  $('simRMes').textContent = `${cop(mensual)} × ${meses}`
+  $('simRSaldo').textContent = cop(saldo)
+  $('simRCred').textContent = `${cop(cuota)} / mes`
+  const txt = `Hola, hice esta simulación en ${PROJECT}:\n• ${aptName(n)} (piso ${n}) · ${cop(precio)}\n• Separación: ${cop(sep)}\n• Cuota inicial ${pct} %: ${cop(ini)}, en ${meses} cuotas de ${cop(mensual)}\n• Saldo a financiar: ${cop(saldo)} (cuota estimada ${cop(cuota)}/mes a ${$('simPlazo').value} años)\n¿Me pueden asesorar?`
+  $('simWhats').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt)}`
+}
+;['simPiso', 'simSep', 'simIni', 'simMeses', 'simTasa', 'simPlazo'].forEach(id => $(id).addEventListener('input', simulate))
+refreshStatus()
+loadEstado()
+setInterval(loadEstado, 60000)
+
 // ─── Intro: los pisos se iluminan de abajo hacia arriba ─────────────────────
 stage.classList.add('intro')
 stage.addEventListener('animationend', () => stage.classList.remove('intro'), { once: true })
@@ -254,7 +347,7 @@ setTimeout(() => {
   }, n * 70)
 }, 900)
 // precarga de maquetas y fotos
-setTimeout(() => ['maqueta-a', 'maqueta-b', 'maqueta-ph', 'sala', 'cocina', 'alcoba', 'bano', 'balcon', 'estudio', 'terraza']
+setTimeout(() => ['maqueta-a', 'maqueta-b', 'maqueta-ph', 'sala', 'cocina', 'alcoba', 'bano', 'balcon', 'estudio', 'terraza', 'torre-dia']
   .forEach(f => { const i = new Image(); i.src = `img/${f}.jpg` }), 1500)
 
 const q = +new URLSearchParams(location.search).get('piso')
