@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Disponibilidad · Torre Sierra Mar</title>
+  <link rel="icon" href="logo-sobrenatural.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body{min-height:100vh;padding:clamp(24px,5vw,56px) 16px}
+    .adm{width:min(760px,100%);margin:0 auto;display:flex;flex-direction:column;gap:24px}
+    .adm h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5vw,48px);line-height:1.1}
+    .adm p{color:rgba(255,255,255,.7);font-size:14px;line-height:1.6}
+    .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px}
+    .legend span{display:flex;align-items:center;gap:6px}
+    .legend i{width:10px;height:10px;border-radius:50%}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+    .grid button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px;border-radius:16px;border:1px solid var(--line-d);background:rgba(255,255,255,.04);color:#fff;text-align:left;transition:all .15s}
+    .grid button b{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1}
+    .grid button small{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+    .grid button.ok small{color:var(--ok)} .grid button.hold small{color:var(--hold)} .grid button.sold small{color:var(--sold)}
+    .grid button.hold{border-color:rgba(242,193,90,.5)} .grid button.sold{border-color:rgba(239,124,111,.5);background:rgba(239,124,111,.08)}
+    .row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+    .row input{min-height:48px}
+    .row label{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:rgba(255,255,255,.75);flex:1;min-width:200px}
+    .row input{font:inherit;font-size:15px;color:#fff;background:rgba(255,255,255,.05);border:1px solid var(--line-d);border-radius:12px;padding:12px 14px;}
+    #msg{min-height:20px;font-size:14px}
+    #msg.err{color:var(--sold)} #msg.good{color:var(--ok)}
+  </style>
+</head>
+<body>
+  <main class="adm">
+    <div>
+      <p class="eyebrow">Panel interno · Grupo Sobrenatural</p>
+      <h1>Disponibilidad de la torre</h1>
+    </div>
+    <p>Toca un piso para cambiar su estado: disponible → reservado → vendido. Luego escribe la clave y guarda. La página pública se actualiza sola en menos de un minuto.</p>
+    <div class="legend">
+      <span><i style="background:var(--ok)"></i>Disponible</span>
+      <span><i style="background:var(--hold)"></i>Reservado</span>
+      <span><i style="background:var(--sold)"></i>Vendido</span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="row">
+      <label for="clave">Clave<input id="clave" type="password" autocomplete="current-password" /></label>
+      <button class="btn btn-light" id="guardar">Guardar cambios</button>
+    </div>
+    <p id="msg"></p>
+    <p><a href="./" style="color:var(--gold)">← Ver la página pública</a></p>
+  </main>
+  <script>
+  (() => {
+    const N = 18, TXT = { ok: 'Disponible', hold: 'Reservado', sold: 'Vendido' }, NEXT = { ok: 'hold', hold: 'sold', sold: 'ok' }
+    const estado = {}; for (let n = 1; n <= N; n++) estado[n] = 'ok'
+    const grid = document.getElementById('grid'), msg = document.getElementById('msg')
+    const say = (t, cls) => { msg.textContent = t; msg.className = cls || '' }
+    function render() {
+      grid.innerHTML = ''
+      for (let n = N; n >= 1; n--) {
+        const b = document.createElement('button'); b.className = estado[n]
+        b.innerHTML = `<b>${n}</b><small>${TXT[estado[n]]}</small>`; b.setAttribute('aria-label', `Piso ${n}: ${TXT[estado[n]]}`)
+        b.addEventListener('click', () => { estado[n] = NEXT[estado[n]]; render(); say('Hay cambios sin guardar. Escribe la clave y elige Guardar cambios.') })
+        grid.appendChild(b)
+      }
+    }
+    fetch('estado.php', { cache: 'no-store' }).then(r => r.json()).then(d => {
+      if (d && Array.isArray(d.vendidos)) {
+        d.vendidos.forEach(n => estado[n] = 'sold'); (d.reservados || []).forEach(n => estado[n] = 'hold')
+        say(d.actualizado ? 'Última actualización: ' + new Date(d.actualizado).toLocaleString('es-CO') : '')
+      } else say('Todavía no hay disponibilidad guardada. Marca los pisos y elige Guardar cambios.')
+      render()
+    }).catch(() => { render(); say('El panel no encuentra estado.php, así que no puede guardar aquí. Ábrelo desde la página publicada en Hostinger.', 'err') })
+    document.getElementById('guardar').addEventListener('click', async () => {
+      const clave = document.getElementById('clave').value
+      if (!clave) return say('Falta la clave. Escríbela para guardar los cambios.', 'err')
+      const body = { clave, vendidos: [], reservados: [] }
+      for (let n = 1; n <= N; n++) { if (estado[n] === 'sold') body.vendidos.push(n); if (estado[n] === 'hold') body.reservados.push(n) }
+      try {
+        const r = await fetch('estado.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+        const d = await r.json()
+        if (!r.ok) return say(d.error || 'Los cambios no se guardaron. Inténtalo de nuevo en un momento.', 'err')
+        say('Guardado. Vendidos: ' + (d.vendidos.join(', ') || 'ninguno') + ' · Reservados: ' + (d.reservados.join(', ') || 'ninguno'), 'good')
+      } catch (_) { say('No hubo conexión con el servidor y los cambios no se guardaron. Revisa el internet y elige Guardar cambios otra vez.', 'err') }
+    })
+  })()
+  </script>
+</body>
+</html>
