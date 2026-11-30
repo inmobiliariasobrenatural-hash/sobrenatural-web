@@ -3,11 +3,9 @@
 Página independiente (HTML, CSS y JS; no necesita compilar). Muestra el proyecto **Bahía Marina** (El Prado, Santa Marta) con las imágenes, renders y datos de https://bahiamarina.co, y a **Grupo Sobrenatural como inmobiliaria autorizada para la comercialización**.
 
 ## Cómo está armada
-1. **El edificio** a pantalla completa, con los 23 pisos interactivos (al pasar el cursor o tocar un piso aparece su ficha), barra superior y encabezado con los dos logos.
-2. **Proyecto**, **invertir**, **apartamentos** (planos de los 16 tipos, en 12 pestañas), **interiores** (renders), **recorrido 360°** (Kuula), **amenidades**, **ubicación** y **simulador de pagos**.
-3. **Cierre de contacto** sobre mar turquesa: datos de la inmobiliaria, formulario que abre WhatsApp, logos de quienes construyen, diseñan y venden el proyecto, y el aviso legal.
-
-Los formularios no tienen servidor: validan los datos y abren WhatsApp con el mensaje armado.
+1. **El edificio** a pantalla completa con los 23 pisos exactos (polígonos medidos en Blender, `floors.js`). Al pasar el cursor o tocar un piso sale su ficha (qué hay en el piso y cuántos tipos); "Ver apartamentos del piso" abre el visor.
+2. **Visor de apartamento** (también se abre desde las tarjetas de tipología): *Render* con puntos 360° por ambiente (`pins.js`), *Girar en 3D* (modelos `.glb` en `modelos/`, cargados solo al pedirlos), *Plano* y *Planta del piso*. Al acercarse en el 3D o tocar un ambiente se abre el recorrido 360° (Kuula).
+3. Secciones: proyecto, frente a la bahía, invertir (4 tarjetas), elige tu tipología (12), dentro del apartamento, recorrido 360°, zonas comunes (carrusel), ubicación, simulador de pagos con tipología y cierre de contacto (formulario → WhatsApp, logos de las empresas, inmobiliaria autorizada).
 
 ## Ver en local
 - Windows: doble clic en `ABRIR-PAGINA.bat` (abre http://localhost:8080).
@@ -16,20 +14,14 @@ Los formularios no tienen servidor: validan los datos y abren WhatsApp con el me
 ## Publicar en Hostinger (FTP)
 Sube esta carpeta completa a `public_html/torre-3d/` (o a la carpeta que quieras). No reemplaces el `index.html` del sitio principal.
 
-## Qué editar (inicio de `app.js`)
-- `WHATSAPP`, `PROJECT`, `N_FLOORS`, `PRICE_FROM`
-- `PLANOS`: tipo, nombre, área y archivo del plano
-- `TOURS`: recorridos virtuales
-- `XS`, `TOP`, `BOT`: calibración de los pisos sobre `bm/hero.jpg`
-Los textos están en `index.html`.
+## Qué editar
+- `app.js` (inicio): `WHATSAPP`, `PROJECT`, `N_FLOORS`, `PRICE_FROM`, `TYPES` (tipos, áreas, rangos de precio, descripciones), `level()` (qué tipos hay por piso), `SCENES` (ids de Kuula por ambiente).
+- `floors.js` / `pins.js`: polígonos de los pisos y puntos de cada ambiente.
+- Solo los tipos 6, 7, 12, 13 y 14 (y los pisos 3 y 4) tienen render; los demás abren con el plano y su modelo 3D.
+- Los textos están en `index.html`.
 
 ## Fuente de las imágenes y datos
-Tomados de bahiamarina.co (renders, planos, fotos de la ciudad, logos del equipo y textos). Los planos están asociados a cada tipo por el título que acompaña a cada imagen en esa página; conviene confirmarlos con la constructora.
+Renders, modelos 3D, planos y planta de los pisos de la página gsrentassantamarta.com; fotos, logos del equipo y textos de bahiamarina.co. Las cifras de precio son los rangos publicados; confirma con la constructora disponibilidad y uso de logos.
 
-## Pendientes
-- **Tipos por piso:** no se conoce qué tipos hay en cada piso, así que la ficha del piso muestra el rango general. Con esa tabla se puede hacer que cada piso abra sus planos.
-- **Precios y disponibilidad por tipo:** solo se conoce el precio "desde" ($328 millones). El simulador usa valores de ejemplo editables.
-- **Política de datos:** agregar el enlace junto a la casilla de los formularios.
-- **Autorización:** confirmar con la constructora el uso de logos e imágenes del proyecto.
-
-Las versiones anteriores del diseño están en `../versiones-guardadas/`.
+## Nota técnica
+El visor 3D usa módulos ES: hay que abrir la página desde un servidor (`ABRIR-PAGINA.bat` o Hostinger), no con doble clic sobre `index.html`.

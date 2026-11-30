@@ -10,5 +10,7 @@ v9-torre-primero   La torre a pantalla completa con letra serif Cormorant, cifra
                    carrusel de ambientes y contacto centrado.
 v11-torre-ejemplo  Diseño oscuro con fondo marino y cierre sobre mar turquesa, con la torre de
                    ejemplo (Sierra Mar, 18 pisos) generada con IA.
+v12-bahia-marina-planos  Bahía Marina con las imágenes de bahiamarina.co, planos de los 16 tipos y
+                   la torre con calibración propia (antes de integrar el sistema de renders y 3D).
 
 La versión de trabajo actual está en la carpeta torre-3d.

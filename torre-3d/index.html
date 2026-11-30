@@ -4,17 +4,18 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Bahía Marina · Apartamentos en Santa Marta · Grupo Sobrenatural</title>
-  <meta name="description" content="Bahía Marina: 23 pisos y 16 tipos de apartamentos en El Prado, Santa Marta, desde $328 millones. Elige tu piso, mira los planos y simula tu plan de pagos. Comercializa Grupo Sobrenatural." />
+  <meta name="description" content="Bahía Marina: 23 pisos y 16 tipos de apartamentos en El Prado, Santa Marta, desde $328 millones. Elige tu piso, mira la maqueta 3D, los planos y simula tu plan de pagos. Comercializa Grupo Sobrenatural." />
   <meta name="theme-color" content="#0c1d4a" />
   <link rel="icon" href="bm/logo-bahia.svg" type="image/svg+xml" />
-  <link rel="preload" as="image" href="bm/hero.jpg" />
+  <link rel="preload" as="image" href="bm/hero-real.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-lobby" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-7h6v7"/><path d="M3 21h18"/></symbol><symbol id="i-pool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V4M15 14V4M9 8h6M9 11.5h6"/><path d="M3 17.5c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/><path d="M3 21.5c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/></symbol><symbol id="i-gym" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></symbol><symbol id="i-cowork" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 19h18"/></symbol><symbol id="i-parking" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l1.5-5a2 2 0 0 1 1.9-1.4h7.2a2 2 0 0 1 1.9 1.4L19 15"/><rect x="3.5" y="15" width="17" height="4" rx="1.5"/><path d="M7 19v1.5M17 19v1.5M7 17h.01M17 17h.01"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol><symbol id="i-tower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="18.5" rx="1"/><path d="M7 6.5h10M7 10.5h10M7 14.5h10"/><path d="M10.5 21v-3h3v3"/></symbol><symbol id="i-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.3 19L4 20z"/><path d="M9 8.5c.3 2.6 2.4 5 5.4 6l1.3-1.4-2-1-.9.8c-.9-.4-1.8-1.3-2.3-2.2l.8-.9-1-2L9 8.5z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></symbol><symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.8 7.2h.01"/></symbol><symbol id="i-facebook" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 21v-8h2.6l.5-3H14V8.2c0-.9.4-1.5 1.6-1.5H17V4.1C16.6 4 15.7 4 14.8 4 12.6 4 11 5.3 11 7.8V10H8.5v3H11v8h3z"/></symbol><symbol id="i-diamond" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l7 8-7 8-7-8z"/></symbol><symbol id="i-bed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="1.8"/></symbol><symbol id="i-bath" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-2z"/><path d="M6 12V6a2.5 2.5 0 0 1 4.8-1M7 19l-1 2M17 19l1 2"/></symbol><symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol><symbol id="i-area" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path d="M9 9h6v6H9z"/></symbol><symbol id="i-laundry" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="14" r="4"/><path d="M8 6.5h.01M11 6.5h.01"/></symbol><symbol id="i-kids" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8a2 2 0 0 1 4 0v13M8 10l9 8M17 18h4M4 13h4"/></symbol><symbol id="i-sauna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3c0 3-3 3-3 6s3 3 3 6M15 3c0 3-3 3-3 6s3 3 3 6M21 5c0 2-2 2-2 4s2 2 2 4M3 19h18"/></symbol><symbol id="i-games" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="5"/><path d="M13 13l6 6M15.5 18.5l2 2"/><circle cx="18" cy="7" r="1.6"/></symbol><symbol id="i-skybar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-8 9z"/><path d="M12 14v6M8 20h8M15 8l3-3"/></symbol><symbol id="i-bbq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 19l-1 2M16 19l1 2M9 4c0 1.5 1.5 1.5 1.5 3M14 4c0 1.5 1.5 1.5 1.5 3"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l11-7z"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-lobby" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-7h6v7"/><path d="M3 21h18"/></symbol><symbol id="i-pool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V4M15 14V4M9 8h6M9 11.5h6"/><path d="M3 17.5c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/><path d="M3 21.5c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/></symbol><symbol id="i-gym" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></symbol><symbol id="i-cowork" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 19h18"/></symbol><symbol id="i-parking" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l1.5-5a2 2 0 0 1 1.9-1.4h7.2a2 2 0 0 1 1.9 1.4L19 15"/><rect x="3.5" y="15" width="17" height="4" rx="1.5"/><path d="M7 19v1.5M17 19v1.5M7 17h.01M17 17h.01"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol><symbol id="i-tower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="18.5" rx="1"/><path d="M7 6.5h10M7 10.5h10M7 14.5h10"/><path d="M10.5 21v-3h3v3"/></symbol><symbol id="i-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.3 19L4 20z"/><path d="M9 8.5c.3 2.6 2.4 5 5.4 6l1.3-1.4-2-1-.9.8c-.9-.4-1.8-1.3-2.3-2.2l.8-.9-1-2L9 8.5z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></symbol><symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.8 7.2h.01"/></symbol><symbol id="i-facebook" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 21v-8h2.6l.5-3H14V8.2c0-.9.4-1.5 1.6-1.5H17V4.1C16.6 4 15.7 4 14.8 4 12.6 4 11 5.3 11 7.8V10H8.5v3H11v8h3z"/></symbol><symbol id="i-diamond" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l7 8-7 8-7-8z"/></symbol><symbol id="i-bed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="1.8"/></symbol><symbol id="i-bath" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-2z"/><path d="M6 12V6a2.5 2.5 0 0 1 4.8-1M7 19l-1 2M17 19l1 2"/></symbol><symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol><symbol id="i-area" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path d="M9 9h6v6H9z"/></symbol><symbol id="i-laundry" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="14" r="4"/><path d="M8 6.5h.01M11 6.5h.01"/></symbol><symbol id="i-kids" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8a2 2 0 0 1 4 0v13M8 10l9 8M17 18h4M4 13h4"/></symbol><symbol id="i-sauna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3c0 3-3 3-3 6s3 3 3 6M15 3c0 3-3 3-3 6s3 3 3 6M21 5c0 2-2 2-2 4s2 2 2 4M3 19h18"/></symbol><symbol id="i-games" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="5"/><path d="M13 13l6 6M15.5 18.5l2 2"/><circle cx="18" cy="7" r="1.6"/></symbol><symbol id="i-skybar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-8 9z"/><path d="M12 14v6M8 20h8M15 8l3-3"/></symbol><symbol id="i-bbq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 19l-1 2M16 19l1 2M9 4c0 1.5 1.5 1.5 1.5 3M14 4c0 1.5 1.5 1.5 1.5 3"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l11-7z"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></symbol><symbol id="i-cube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></symbol><symbol id="i-plan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 11h8V4M12 11v9M16 11h4"/></symbol></svg>
   <a id="top"></a>
 
   <!-- ══════════════ BARRA SUPERIOR ══════════════ -->
@@ -58,8 +59,8 @@
   <!-- ══════════════ INICIO: EL EDIFICIO, A PANTALLA COMPLETA ══════════════ -->
   <section class="hero" id="explorer" aria-label="Bahía Marina, elige tu piso">
     <div class="stage" id="stage">
-      <img class="tower-img" src="bm/hero.jpg" alt="Bahía Marina frente a la bahía de Santa Marta, con la Marina Internacional, el Hilton y el Centro Histórico al fondo" fetchpriority="high" />
-      <svg class="floors" id="floorsSvg" viewBox="0 0 1920 1171" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <img class="tower-img" src="bm/hero-real.webp" alt="Bahía Marina frente a la bahía de Santa Marta, con la Marina Internacional, el Hilton y el Centro Histórico al fondo" fetchpriority="high" />
+      <svg class="floors" id="floorsSvg" viewBox="0 0 1920 909" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
     </div>
     <div class="hero-shade"></div>
     <div class="hero-copy">
@@ -68,20 +69,20 @@
       <p class="hero-hint"><span class="pulse"></span><span id="hintText">Pasa el cursor por los pisos del edificio</span></p>
     </div>
     <aside class="floor-card" id="floorCard" aria-live="polite">
-      <div class="fc-top"><span class="fc-floor" id="fcFloor">12</span><span class="fc-tag">Bahía Marina</span></div>
-      <p class="fc-name" id="fcName">Piso 12</p>
-      <div class="fc-stats">
-        <div><b>16</b><span>tipos</span></div>
+      <div class="fc-top"><span class="fc-floor" id="fcFloor">12</span><span class="fc-tag" id="fcTag">Piso tipo</span></div>
+      <p class="fc-name" id="fcName">Piso 12 de 23</p>
+      <p class="fc-blurb" id="fcBlurb"></p>
+      <div class="fc-stats" id="fcStats">
+        <div><b id="fcTipos">9</b><span>tipos</span></div>
         <div><b id="fcMin">34,37</b><span>m² mín.</span></div>
         <div><b id="fcMax">127,97</b><span>m² máx.</span></div>
       </div>
-      <p class="fc-price" id="fcPrice">Desde $328 millones</p>
       <div class="fc-step">
         <button class="ico-btn" id="fcDown" aria-label="Ver piso inferior" data-tip="Ver piso inferior"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></button>
         <span>Cambiar de piso</span>
         <button class="ico-btn" id="fcUp" aria-label="Ver piso superior" data-tip="Ver piso superior"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg></button>
       </div>
-      <a class="btn btn-light btn-block" href="#apartamentos">Ver planos de apartamentos</a>
+      <button class="btn btn-light btn-block" id="fcOpen" type="button">Ver apartamentos del piso</button>
     </aside>
     <div class="floor-rail" id="floorRail" role="group" aria-label="Seleccionar piso"></div>
   </section>
@@ -108,22 +109,29 @@
     </div>
   </section>
 
+  <!-- ══════════════ FRENTE A LA BAHÍA ══════════════ -->
+  <section class="frente" id="frente" aria-label="Frente a la bahía">
+    <img src="bm/proyecto/aerea-mar.webp" alt="Vista aérea del mar y la bahía de Santa Marta desde el proyecto" loading="lazy" />
+    <div class="frente-copy">
+      <p class="eyebrow">Frente a la bahía</p>
+      <h2 class="display">Despierta con el mar de Santa Marta en tu <em>ventana</em></h2>
+      <a class="btn btn-light btn-lg" href="#contacto">Agenda tu visita</a>
+      <p class="frente-note">Imagen del proyecto · referencia de ubicación</p>
+    </div>
+  </section>
+
   <!-- ══════════════ INVERTIR ══════════════ -->
   <section class="sec dark wave-top" id="invertir">
-    <div class="wrap two flip">
-      <figure class="ph ph-wide"><img src="bm/marina-atardecer.jpg" alt="Atardecer sobre la Marina Internacional de Santa Marta" loading="lazy" /></figure>
-      <div>
-        <p class="eyebrow">Invertir</p>
-        <h2 class="display">Donde el lujo y la <em>exclusividad</em> se fusionan</h2>
-        <ul class="diamond">
-          <li>23 pisos</li>
-          <li>16 tipos de apartamentos, de 34,37 a 127,97 m²</li>
-          <li>Excelente ubicación en El Prado</li>
-          <li>Amenidades de lujo</li>
-          <li>Rentable inversión a corto plazo</li>
-        </ul>
-        <a class="btn btn-light" data-wa="Hola, quiero información de inversión en Bahía Marina."><svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg>Escríbenos ahora</a>
+    <div class="wrap">
+      <p class="eyebrow">Tu mejor inversión</p>
+      <h2 class="display">Vive el mar o ponlo a <em>rentar</em></h2>
+      <div class="inv-grid">
+        <article class="inv"><span class="inv-ico"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg></span><h3>Renta vacacional administrada</h3><p>El proyecto contará con un administrador que gestiona tus alquileres en plataformas digitales.</p></article>
+        <article class="inv"><span class="inv-ico"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></span><h3>Ubicación en El Prado</h3><p>Cerca de la Marina Internacional, el Centro Histórico, restaurantes, bares y playas.</p></article>
+        <article class="inv"><span class="inv-ico"><svg class="i" aria-hidden="true"><use href="#i-area"/></svg></span><h3>Desde 34 hasta 128 m²</h3><p>Dieciséis tipologías: estudios para rentar y apartamentos de hasta tres alcobas para vivir.</p></article>
+        <article class="inv"><span class="inv-ico"><svg class="i" aria-hidden="true"><use href="#i-pool"/></svg></span><h3>Amenidades de otro nivel</h3><p>Piscina infinita, skybar, coworking, gimnasio, spa, sala de juegos y cuarto infantil.</p></article>
       </div>
+      <a class="btn btn-light btn-lg inv-cta" data-wa="Hola, quiero información de inversión en Bahía Marina."><svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg>Escríbenos ahora</a>
     </div>
   </section>
 
@@ -131,38 +139,25 @@
   <section class="sec light alt" id="apartamentos">
     <div class="wrap">
       <p class="eyebrow dark">Apartamentos</p>
-      <h2 class="display">Conoce los <em>planos</em> de cada tipo</h2>
+      <h2 class="display">Elige tu <em>tipología</em></h2>
+      <p class="lead">Los planos y las maquetas 3D son de referencia, hechos a partir de los planos del proyecto. Las medidas y los acabados finales pueden variar.</p>
       <p class="areas-line"><span>Desde</span><b>34,37 m²</b><span>hasta</span><b>127,97 m²</b></p>
-      <div class="tabs" id="planTabs" role="tablist" aria-label="Tipos de apartamento"></div>
-      <div class="plan" id="planView" role="tabpanel">
-        <figure class="plan-img"><img id="planImg" alt="" /></figure>
-        <div class="plan-info">
-          <img class="plan-logo" src="bm/logo-bahia.svg" alt="" width="120" height="54" />
-          <h3 id="planName">Apto tipo 1</h3>
-          <p class="plan-area" id="planArea">41,99 m²</p>
-          <p class="plan-note">Desde $328 millones el apartamento más pequeño del proyecto. Pregunta por disponibilidad, piso y precio de este tipo.</p>
-          <div class="plan-actions">
-            <a class="btn btn-navy" id="planWa" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg>Preguntar por este tipo</a>
-            <a class="btn btn-ghost-dark" href="#simulador">Simular pagos</a>
-          </div>
-        </div>
-      </div>
+      <div class="types" id="types"></div>
     </div>
   </section>
 
-  <!-- ══════════════ INTERIORES ══════════════ -->
+  <!-- ══════════════ DENTRO DEL APARTAMENTO ══════════════ -->
   <section class="sec dark wave-top" id="interiores">
     <div class="wrap">
-      <p class="eyebrow">Interiores</p>
-      <h2 class="display">Espacios <em>pensados</em> para vivir el mar</h2>
+      <p class="eyebrow">Dentro del apartamento</p>
+      <h2 class="display">Luz de mar en <em>cada ambiente</em></h2>
+      <p class="lead light">Imágenes de referencia del proyecto: la fachada con balcones corridos y sus vistas a la bahía.</p>
       <div class="gallery">
-        <figure class="wide"><img src="bm/lobby.jpg" alt="Lobby de Bahía Marina" loading="lazy" /><figcaption>Lobby</figcaption></figure>
-        <figure><img src="bm/skybar.jpg" alt="Skybar con terraza y vista" loading="lazy" /><figcaption>Skybar</figcaption></figure>
-        <figure><img src="bm/coworking.jpg" alt="Coworking" loading="lazy" /><figcaption>Coworking</figcaption></figure>
-        <figure><img src="bm/gimnasio.jpg" alt="Gimnasio" loading="lazy" /><figcaption>Gimnasio</figcaption></figure>
-        <figure><img src="bm/piscina.jpg" alt="Piscina en terraza" loading="lazy" /><figcaption>Piscina</figcaption></figure>
+        <figure class="wide"><img src="bm/proyecto/sala.webp" alt="Sala y balcón con vista abierta al mar" loading="lazy" /><figcaption>Sala y balcón<small>Vista abierta al mar</small></figcaption></figure>
+        <figure><img src="bm/proyecto/alcoba.webp" alt="Alcoba principal con ventanal de piso a techo" loading="lazy" /><figcaption>Alcoba principal<small>Ventanal de piso a techo</small></figcaption></figure>
+        <figure><img src="bm/proyecto/fachada.webp" alt="Fachada con balcones con jardineras" loading="lazy" /><figcaption>Fachada y acceso<small>Balcones con jardineras</small></figcaption></figure>
+        <figure><img src="bm/proyecto/aerea-montanas.webp" alt="Vista hacia la Sierra Nevada entre la ciudad y las montañas" loading="lazy" /><figcaption>Hacia la Sierra<small>Entre la ciudad y las montañas</small></figcaption></figure>
       </div>
-      <p class="note-r">Imágenes ilustrativas: representación artística del proyecto.</p>
     </div>
   </section>
 
@@ -182,16 +177,21 @@
     </div>
   </section>
 
-  <!-- ══════════════ AMENIDADES ══════════════ -->
+  <!-- ══════════════ AMENIDADES / ZONAS COMUNES ══════════════ -->
   <section class="sec dark wave-top" id="amenidades">
-    <div class="wrap two">
+    <div class="wrap rail-head">
       <div>
-        <p class="eyebrow">Amenidades</p>
-        <h2 class="display">Diseñadas para tu <em>bienestar</em> y relajación</h2>
-        <ul class="amen"><li><svg class="i" aria-hidden="true"><use href="#i-pool"/></svg><span>Piscina</span></li><li><svg class="i" aria-hidden="true"><use href="#i-gym"/></svg><span>Gimnasio</span></li><li><svg class="i" aria-hidden="true"><use href="#i-laundry"/></svg><span>Lavandería</span></li><li><svg class="i" aria-hidden="true"><use href="#i-kids"/></svg><span>Parque infantil</span></li><li><svg class="i" aria-hidden="true"><use href="#i-cowork"/></svg><span>Coworking</span></li><li><svg class="i" aria-hidden="true"><use href="#i-sauna"/></svg><span>Sauna y turco</span></li><li><svg class="i" aria-hidden="true"><use href="#i-games"/></svg><span>Salón de juegos</span></li><li><svg class="i" aria-hidden="true"><use href="#i-skybar"/></svg><span>Skybar</span></li><li><svg class="i" aria-hidden="true"><use href="#i-bbq"/></svg><span>BBQ</span></li></ul>
+        <p class="eyebrow">Zonas comunes</p>
+        <h2 class="display">Un edificio con vista al mar y <em>todo incluido</em></h2>
+        <p class="lead light">Piscina infinita y skybar en la cubierta, lobby con recepción, coworking y gimnasio. Imágenes de referencia del proyecto.</p>
       </div>
-      <figure class="ph ph-wide"><img src="bm/gimnasio.jpg" alt="Gimnasio de Bahía Marina" loading="lazy" /></figure>
+      <div class="rail-btns">
+        <button class="ico-btn rb" id="zonaPrev" aria-label="Ver zonas anteriores"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button>
+        <button class="ico-btn rb" id="zonaNext" aria-label="Ver más zonas"><svg class="i flip" aria-hidden="true"><use href="#i-back"/></svg></button>
+      </div>
     </div>
+    <div class="rail" id="zonaRail" tabindex="0" role="region" aria-label="Zonas comunes, desplázate de lado"><figure class="rail-card"><img src="bm/zonas/piscina.webp" alt="Piscina infinita" loading="lazy" /><figcaption><b>Piscina infinita</b><span>Cubierta con vista a la bahía y a la Marina</span></figcaption></figure><figure class="rail-card"><img src="bm/zonas/skybar.webp" alt="Skybar y terraza" loading="lazy" /><figcaption><b>Skybar y terraza</b><span>Bar, sala y mesas al aire libre</span></figcaption></figure><figure class="rail-card"><img src="bm/zonas/recepcion.webp" alt="Lobby y recepción" loading="lazy" /><figcaption><b>Lobby y recepción</b><span>Doble altura y acceso vidriado</span></figcaption></figure><figure class="rail-card"><img src="bm/zonas/coworking.webp" alt="Coworking" loading="lazy" /><figcaption><b>Coworking</b><span>Mesas, salas y cocineta</span></figcaption></figure><figure class="rail-card"><img src="bm/zonas/gimnasio.webp" alt="Gimnasio" loading="lazy" /><figcaption><b>Gimnasio</b><span>Pesas, cardio y zona de estiramiento</span></figcaption></figure><figure class="rail-card"><img src="bm/zonas/salon-juegos.webp" alt="Salón de juegos" loading="lazy" /><figcaption><b>Salón de juegos</b><span>Billar, mesas de juego y sala de TV</span></figcaption></figure><figure class="rail-card"><img src="bm/zonas/ninos.webp" alt="Cuarto infantil" loading="lazy" /><figcaption><b>Cuarto infantil</b><span>Piscina de bolas, escalada y zona de arte</span></figcaption></figure><figure class="rail-card"><img src="bm/zonas/spa.webp" alt="Spa, sauna y turco" loading="lazy" /><figcaption><b>Spa, sauna y turco</b><span>Zona húmeda de bienestar</span></figcaption></figure></div>
+    <div class="wrap"><ul class="amen amen-9"><li><svg class="i" aria-hidden="true"><use href="#i-pool"/></svg><span>Piscina</span></li><li><svg class="i" aria-hidden="true"><use href="#i-gym"/></svg><span>Gimnasio</span></li><li><svg class="i" aria-hidden="true"><use href="#i-laundry"/></svg><span>Lavandería</span></li><li><svg class="i" aria-hidden="true"><use href="#i-kids"/></svg><span>Parque infantil</span></li><li><svg class="i" aria-hidden="true"><use href="#i-cowork"/></svg><span>Coworking</span></li><li><svg class="i" aria-hidden="true"><use href="#i-sauna"/></svg><span>Sauna y turco</span></li><li><svg class="i" aria-hidden="true"><use href="#i-games"/></svg><span>Salón de juegos</span></li><li><svg class="i" aria-hidden="true"><use href="#i-skybar"/></svg><span>Skybar</span></li><li><svg class="i" aria-hidden="true"><use href="#i-bbq"/></svg><span>BBQ</span></li></ul></div>
   </section>
 
   <!-- ══════════════ UBICACIÓN ══════════════ -->
@@ -211,6 +211,10 @@
           <ul class="chips"><li>Catedral Basílica</li><li>Quinta de San Pedro Alejandrino</li><li>Sierra Nevada</li><li>Parque Tayrona</li><li>Ciudad Perdida</li></ul>
         </div>
       </div>
+      <figure class="loc-ref">
+        <img src="bm/real/ubicacion.webp" alt="Imagen del proyecto: referencia de ubicación frente a la bahía" loading="lazy" />
+        <figcaption><b>A pasos de la Marina y del Centro Histórico.</b> Isla El Morro, Hilton, Marina Internacional, Malecón de Bastidas y Cámara de Comercio están a la vista desde el edificio. Imagen del proyecto · referencia de ubicación.</figcaption>
+      </figure>
       <div class="grid4">
         <figure class="ph"><img src="bm/marina-noche.jpg" alt="La Marina Internacional de noche" loading="lazy" /></figure>
         <figure class="ph"><img src="bm/malecon.jpg" alt="Malecón frente a la bahía" loading="lazy" /></figure>
@@ -227,6 +231,9 @@
       <h2 class="display">Simula tu <em>inversión</em> desde planos</h2>
       <div class="sim">
         <form class="sim-in" id="simForm" onsubmit="return false">
+          <label for="simTipo">Tipología
+            <select id="simTipo"></select>
+          </label>
           <label for="simValor">Valor del apartamento
             <span class="field"><span>$</span><input id="simValor" type="number" min="1" step="1" value="328" inputmode="numeric" /><span>millones</span></span>
           </label>
@@ -290,6 +297,9 @@
             <input id="fCorreo" name="correo" type="email" autocomplete="email" aria-describedby="eCorreo" />
             <span class="err" id="eCorreo" aria-live="polite"></span>
           </label>
+          <label for="fTipo">Tipología de interés
+            <select name="tipo" id="fTipo"></select>
+          </label>
           <label for="fPresu">Presupuesto de inversión
             <select name="presupuesto" id="fPresu">
               <option>De $328 millones a $365 millones</option>
@@ -325,6 +335,55 @@
 
   <a class="wa-float" data-wa="Hola, quiero información de Bahía Marina."><span class="wa-pill"><svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg><b>Chatea con nosotros</b></span></a>
 
+  <!-- ══════════════ VISOR: APARTAMENTO / TIPO ══════════════ -->
+  <div class="vm" id="vm" hidden role="dialog" aria-modal="true" aria-labelledby="vmTitle">
+    <div class="vm-box">
+      <div class="vm-stage" id="vmStage">
+        <img class="vm-img" id="vmImg" alt="" />
+        <div class="vm-pins" id="vmPins" hidden></div>
+        <div class="vm-3d" id="vm3d" hidden></div>
+        <div class="vm-inside" id="vmInside" hidden>
+          <iframe title="Recorrido 360 del interior" allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer" loading="lazy"></iframe>
+          <button class="btn btn-ghost btn-sm vm-in-close" id="vmInClose" type="button"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>Volver a la maqueta</button>
+          <span class="vm-in-tag" id="vmInTag"></span>
+          <div class="vm-in-rooms" id="vmInRooms"></div>
+        </div>
+        <p class="vm-load" id="vmLoad" hidden>Cargando…</p>
+      </div>
+      <aside class="vm-panel">
+        <button class="ico-btn vm-close" id="vmClose" aria-label="Cerrar" type="button"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+        <p class="vm-kicker" id="vmKicker"></p>
+        <h2 id="vmTitle">Tipo</h2>
+        <div class="vm-chips" id="vmChips" hidden></div>
+        <div class="vm-stats" id="vmStats">
+          <div><b id="vmArea">—</b><span>Área</span></div>
+          <div><b id="vmHab">—</b><span>Alcobas</span></div>
+          <div><b id="vmBath">—</b><span>Baños</span></div>
+        </div>
+        <p class="vm-price" id="vmPrice"></p>
+        <p class="vm-desc" id="vmDesc"></p>
+        <div class="vm-modes" id="vmModes" role="group" aria-label="Cómo ver el apartamento">
+          <button type="button" data-mode="render" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-cube"/></svg>Render</button>
+          <button type="button" data-mode="3d" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-tower"/></svg>Girar en 3D</button>
+          <button type="button" data-mode="plan" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-plan"/></svg>Plano</button>
+          <button type="button" data-mode="level" aria-pressed="false" id="vmLevelBtn"><svg class="i" aria-hidden="true"><use href="#i-lobby"/></svg>Planta del piso</button>
+        </div>
+        <ul class="vm-rooms" id="vmRooms"></ul>
+        <div class="vm-elev" id="vmElev" hidden>
+          <button class="ico-btn" id="vmDown" aria-label="Ver piso inferior" type="button"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></button>
+          <span id="vmElevTxt">Piso 12</span>
+          <button class="ico-btn" id="vmUp" aria-label="Ver piso superior" type="button"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg></button>
+        </div>
+        <div class="vm-actions">
+          <a class="btn btn-light" id="vmWa" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg>Consultar por WhatsApp</a>
+          <button class="btn btn-ghost" id="vmSim" type="button">Simular pagos</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="floors.js"></script>
+  <script src="pins.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
