@@ -379,9 +379,10 @@ form.addEventListener('submit', e => {
 })
 const nav = $('nav')
 // menú en celular
-function toggleMenu(open) { nav.classList.toggle('open', open); $('menuBtn').setAttribute('aria-expanded', open); $('menuBtn').setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú'); $('menuBtn').textContent = open ? '✕' : '☰'; if (!open) $('menuBtn').focus({ preventScroll: true }) }
+function setMenuIcon(open) { $('menuBtn').innerHTML = `<svg class="i" aria-hidden="true"><use href="#i-${open ? 'close' : 'menu'}"/></svg>` }
+function toggleMenu(open) { nav.classList.toggle('open', open); $('menuBtn').setAttribute('aria-expanded', open); $('menuBtn').setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú'); setMenuIcon(open); if (!open) $('menuBtn').focus({ preventScroll: true }) }
 $('menuBtn').addEventListener('click', () => toggleMenu(!nav.classList.contains('open')))
-$('navLinks').addEventListener('click', e => { if (e.target.closest('a') && nav.classList.contains('open')) { nav.classList.remove('open'); $('menuBtn').setAttribute('aria-expanded', false); $('menuBtn').textContent = '☰'; $('menuBtn').setAttribute('aria-label', 'Abrir menú') } })
+$('navLinks').addEventListener('click', e => { if (e.target.closest('a') && nav.classList.contains('open')) { nav.classList.remove('open'); $('menuBtn').setAttribute('aria-expanded', false); setMenuIcon(false); $('menuBtn').setAttribute('aria-label', 'Abrir menú') } })
 window.addEventListener('scroll', () => nav.classList.toggle('solid', window.scrollY > 40), { passive: true })
 
 // ─── Día / noche ────────────────────────────────────────────────────────────
