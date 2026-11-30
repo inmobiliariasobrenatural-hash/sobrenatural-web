@@ -3,12 +3,14 @@
 Página aparte, sin relación con el sitio en React. Son solo archivos estáticos (HTML, CSS, JS e imágenes): no hace falta `npm` ni compilar.
 
 ## Cómo está armada la página
-Diseño tipo "marina" (arena, mar y azul marino), con la marca de Grupo Sobrenatural:
-1. **Inicio:** foto de la torre + formulario de registro (nombre, celular, correo, presupuesto).
-2. **Proyecto**, **datos clave**, **amenidades**, **ubicación** y **Santa Marta**.
-3. **Apartamentos:** pestañas por tipología (A, B y penthouse), la **torre interactiva** (el piso se vuelve maqueta amoblada, con puntos que abren la foto de cada ambiente) y el recorrido por ambientes.
-4. **Simulador de pagos** y **contacto** (formulario, datos de la inmobiliaria y créditos).
+La torre va primero, a pantalla completa:
+1. **La torre:** foto de la torre con los 18 pisos interactivos. Al elegir uno, el piso se vuelve la maqueta amoblada, con puntos que abren la foto de cada ambiente. Botones para ver la torre de día o de noche.
+2. **Cifras**, **proyecto** (texto + fotos superpuestas) y **apartamentos** (tres tarjetas por tipología, con botón "Ver en la torre").
+3. **Ambientes** (carrusel horizontal), **amenidades** (tarjetas sobre foto) y **ubicación** (panorámica + lugares cercanos).
+4. **Simulador de pagos** y **contacto** (WhatsApp, correo y formulario).
 Los formularios no tienen servidor: validan los datos y abren WhatsApp con el mensaje armado.
+
+Las versiones anteriores del diseño están guardadas en `../versiones-guardadas/` (v7 oscura y v8 estilo marina).
 
 Las imágenes de `img/` son ilustrativas, generadas con IA. Si el proyecto tiene renders reales, reemplázalas con el mismo nombre.
 
@@ -41,7 +43,7 @@ Sube la carpeta `torre-3d/` completa a `public_html/torre-3d/`.
 Enlace directo a un piso: `.../torre-3d/?piso=12`
 
 ## Qué editar (inicio de `app.js`)
-- `WHATSAPP`, `PROJECT`, `N_FLOORS`, `BUDGETS` (opciones del formulario de presupuesto)
+- `WHATSAPP`, `PROJECT`, `N_FLOORS`
 - `TYPES`: área, habitaciones, baños, precio base, descripción e imagen de la maqueta
 - `ROOMS`: ambientes de cada maqueta (nombre, foto y posición del punto)
 - `SOLD` / `HOLD`: pisos vendidos o reservados por defecto (si usas el panel, manda el panel)
