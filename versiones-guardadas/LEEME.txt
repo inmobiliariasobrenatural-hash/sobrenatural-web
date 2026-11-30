@@ -8,5 +8,7 @@ v7-oscuro          La versión oscura original: torre de noche en pantalla compl
 v8-estilo-marina   El rediseño con arena, mar y azul marino (inicio con formulario).
 v9-torre-primero   La torre a pantalla completa con letra serif Cormorant, cifras, tarjetas,
                    carrusel de ambientes y contacto centrado.
+v11-torre-ejemplo  Diseño oscuro con fondo marino y cierre sobre mar turquesa, con la torre de
+                   ejemplo (Sierra Mar, 18 pisos) generada con IA.
 
 La versión de trabajo actual está en la carpeta torre-3d.
