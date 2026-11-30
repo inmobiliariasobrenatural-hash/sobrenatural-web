@@ -35,6 +35,7 @@ const ROOMS = {
 let SOLD = new Set([2, 4, 7, 9, 11])
 let HOLD = new Set([5, 13])
 const ESTADO_URL = 'estado.php'
+const BUDGETS = ['Hasta $1.100 millones', 'De $1.100 a $1.500 millones', 'De $1.500 a $2.500 millones', 'Más de $2.500 millones']  // opciones del formulario
 
 // Plan de pagos
 const ENTREGA = new Date(2028, 5, 30)   // fecha estimada de entrega
@@ -59,7 +60,7 @@ const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches
 const isMobile = () => window.matchMedia('(max-width: 640px)').matches
 
 // ─── TORRE: polígonos de pisos ──────────────────────────────────────────────
-const hero = document.querySelector('.hero'), stage = $('stage'), svg = $('floorsSvg')
+const hero = $('explorer'), stage = $('stage'), svg = $('floorsSvg')
 const NS = 'http://www.w3.org/2000/svg'
 const lineAt = k => XS.map((x, i) => [x, TOP[i] + (BOT[i] - TOP[i]) * k])
 const fmt = pts => pts.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')
@@ -117,7 +118,7 @@ function placeCard() {
   let [x, sy] = toScreen(XS[2] + 18, y)
   if (x + cw > W - 64) x = toScreen(XS[0] - 18, y)[0] - cw
   card.style.left = Math.max(12, Math.min(x, W - cw - 12)) + 'px'
-  card.style.top = Math.max(72, Math.min(sy - ch / 2, H - ch - 12)) + 'px'
+  card.style.top = Math.max(12, Math.min(sy - ch / 2, H - ch - 12)) + 'px'
 }
 
 svg.addEventListener('mouseover', e => {
@@ -174,7 +175,8 @@ let opener = null, openToken = 0, lastFloor = 8
 async function openFloor(n) {
   if (busy || current) return
   opener = document.activeElement
-  if (window.scrollY > 10) { window.scrollTo({ top: 0, behavior: 'smooth' }); await wait(650) }
+  { const r = hero.getBoundingClientRect()
+    if (r.top < 64 || r.bottom > window.innerHeight) { hero.scrollIntoView({ behavior: 'smooth', block: 'center' }); await wait(700) } }
   const token = ++openToken
   busy = true; setHover(n); card.classList.remove('show'); lastFloor = n; $('formFloor').value = n
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -329,61 +331,119 @@ function stepFloor(d) { const n = Math.min(N_FLOORS, Math.max(1, (hovered || las
 $('fcUp').addEventListener('click', () => stepFloor(1))
 $('fcDown').addEventListener('click', () => stepFloor(-1))
 
-// ─── Secciones ──────────────────────────────────────────────────────────────
-Object.entries(TYPES).forEach(([k, t]) => {
-  const rep = k === 'A' ? 8 : k === 'B' ? 15 : 18
-  const el = document.createElement('article'); el.className = 'type'
-  const pisos = t.floors[0] === t.floors[1] ? `Piso ${t.floors[0]}` : `Pisos ${t.floors[0]}–${t.floors[1]}`
-  el.innerHTML = `<div class="type-img"><img src="${t.img}" alt="Maqueta amoblada ${t.label}" loading="lazy" /></div>
-    <div class="type-body"><span class="meta">${pisos} · ${t.area} m² · ${t.beds} hab · ${t.baths} baños</span>
-    <h3>${t.label}</h3><p>${t.desc}</p>
-    <div class="row"><span class="price">Desde ${money(t.base)}</span><button class="btn btn-dark btn-sm" data-open-floor="${rep}">Ver maqueta</button></div></div>`
-  $('types').appendChild(el)
+// ─── Enlaces de WhatsApp (un solo número, definido arriba) ───────────────────
+document.querySelectorAll('[data-wa]').forEach(a => {
+  a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(a.dataset.wa)}`
+  a.target = '_blank'; a.rel = 'noopener'
 })
-;[['sala', 'Sala y comedor', 'wide'], ['cocina', 'Cocina'], ['alcoba', 'Alcoba principal'], ['bano', 'Baño principal'], ['balcon', 'Balcón'], ['estudio', 'Estudio']]
-  .forEach(([f, cap, cls]) => {
-    const fig = document.createElement('figure'); if (cls) fig.className = cls
-    fig.innerHTML = `<img src="img/${f}.jpg" alt="${cap}" loading="lazy" /><figcaption>${cap}</figcaption>`
-    $('gallery').appendChild(fig)
+
+// ─── Cifras del proyecto ─────────────────────────────────────────────────────
+const areaMin = TYPES.A.area + ' m²', areaMax = TYPES.PH.area + ' m²'
+;['areaMin', 'areaMin2'].forEach(id => { $(id).textContent = areaMin })
+;['areaMax', 'areaMax2'].forEach(id => { $(id).textContent = areaMax })
+$('heroPrecio').textContent = '$' + (TYPES.A.base * 1e6).toLocaleString('es-CO')
+BUDGETS.forEach(b => { const o = document.createElement('option'); o.textContent = b; $('hPresu').appendChild(o) })
+
+// ─── Pestañas accesibles (flechas, Inicio y Fin) ─────────────────────────────
+function makeTabs(list, items, onSelect) {
+  const btns = items.map(([key, label], i) => {
+    const b = document.createElement('button')
+    b.type = 'button'; b.className = 'tab'; b.role = 'tab'; b.id = `${list.id}-${i}`
+    b.textContent = label; b.dataset.key = key
+    b.addEventListener('click', () => select(i, false))
+    list.appendChild(b); return b
   })
+  function select(i, focus) {
+    btns.forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1 })
+    if (focus) btns[i].focus()
+    onSelect(items[i][0], btns[i])
+  }
+  list.addEventListener('keydown', e => {
+    const cur = btns.findIndex(b => b === document.activeElement); if (cur < 0) return
+    const n = { ArrowRight: (cur + 1) % btns.length, ArrowLeft: (cur - 1 + btns.length) % btns.length, Home: 0, End: btns.length - 1 }[e.key]
+    if (n !== undefined) { e.preventDefault(); select(n, true) }
+  })
+  select(0, false)
+}
+
+// Tipologías
+const typeView = $('typeView')
+makeTabs($('typeTabs'), Object.entries(TYPES).map(([k, t]) => [k, t.label.toUpperCase()]), (k, tabBtn) => {
+  const t = TYPES[k], rep = k === 'A' ? 8 : k === 'B' ? 15 : 18
+  const pisos = t.floors[0] === t.floors[1] ? `Piso ${t.floors[0]}` : `Pisos ${t.floors[0]} al ${t.floors[1]}`
+  typeView.setAttribute('aria-labelledby', tabBtn.id)
+  typeView.innerHTML = `<figure class="ph"><img src="${t.img}" alt="Maqueta amoblada, ${t.label}" /></figure>
+    <div>
+      <h3 class="t-name">${k === 'PH' ? 'Penthouse' : 'Apto tipo ' + k}</h3>
+      <p class="t-area">${t.area} m²</p>
+      <ul class="t-list"><li><svg class="i" aria-hidden="true"><use href="#i-bed"/></svg>${t.beds} habitaciones</li><li><svg class="i" aria-hidden="true"><use href="#i-bath"/></svg>${t.baths} baños</li><li><svg class="i" aria-hidden="true"><use href="#i-lobby"/></svg>${pisos}</li></ul>
+      <p>${t.desc}</p>
+      <p class="t-price">Desde ${money(t.base)}</p>
+      <div class="t-actions"><button class="btn btn-navy" data-open-floor="${rep}">Ver en la torre</button><a class="btn btn-blue" href="#simulador">Simular pagos</a></div>
+    </div>`
+})
+// Ambientes
+const AMBIENTES = [['sala', 'Sala y comedor'], ['comedor', 'Comedor'], ['cocina', 'Cocina'], ['alcoba', 'Alcoba principal'], ['bano', 'Baño principal'], ['balcon', 'Balcón'], ['estudio', 'Estudio'], ['terraza', 'Terraza y piscina']]
+makeTabs($('ambTabs'), AMBIENTES.map(([f, n]) => [f, n.toUpperCase()]), (f, tabBtn) => {
+  const name = AMBIENTES.find(a => a[0] === f)[1]
+  $('ambView').setAttribute('aria-labelledby', tabBtn.id)
+  $('ambImg').src = `img/${f}.jpg`; $('ambImg').alt = name; $('ambCap').textContent = name
+})
 document.addEventListener('click', e => { const b = e.target.closest('[data-open-floor]'); if (b) openFloor(+b.dataset.openFloor) })
 
-const form = $('visitForm')
+// ─── Formularios de contacto (validan al salir del campo y envían por WhatsApp) ─
 const RULES = {
-  fNombre: [v => v.trim().length >= 2, 'Escribe tu nombre para que el asesor sepa a quién llamar.'],
-  fTel: [v => v.replace(/\D/g, '').length >= 7, 'Escribe un número de al menos 7 dígitos, por ejemplo 300 123 4567.'],
+  nombre:  [v => v.trim().length >= 2, 'Escribe tu nombre para que el asesor sepa a quién llamar.'],
+  tel:     [v => v.replace(/\D/g, '').length >= 7, 'Escribe un número de al menos 7 dígitos, por ejemplo 300 123 4567.'],
+  correo:  [v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()), 'Escribe un correo como nombre@dominio.com.'],
+  consent: [(v, el) => el.checked, 'Marca la casilla para que podamos contactarte.'],
 }
-const touched = new Set()
-function checkField(id, show) {
-  const el = $(id), [ok, msg] = RULES[id], good = ok(el.value), err = $(id.replace('f', 'e'))
-  if (show && !good) { el.setAttribute('aria-invalid', 'true'); err.textContent = msg }
-  else { el.removeAttribute('aria-invalid'); err.textContent = '' }
-  return good
+function bindLead(form, makeText) {
+  const fields = [...form.querySelectorAll('[data-rule]')]
+  const check = (el, show) => {
+    const [ok, msg] = RULES[el.dataset.rule], good = ok(el.value, el), err = $(el.id + '-err')
+    if (show && !good) { el.setAttribute('aria-invalid', 'true'); err.textContent = msg }
+    else { el.removeAttribute('aria-invalid'); err.textContent = '' }
+    return good
+  }
+  fields.forEach(el => {
+    const consent = el.dataset.rule === 'consent'
+    el.addEventListener(consent ? 'change' : 'blur', () => { if (!consent || el.getAttribute('aria-invalid')) check(el, !consent) })
+    el.addEventListener('input', () => { if (el.getAttribute('aria-invalid')) check(el, false) })
+  })
+  // borrador: se guarda en este navegador y se recupera al volver (nunca el consentimiento)
+  const KEY = 'torre-sm-' + form.id, saved = form.querySelectorAll('input:not([type=checkbox]), select, textarea')
+  try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) saved.forEach(el => { if (d[el.id]) el.value = d[el.id] }) } catch (_) {}
+  form.addEventListener('input', () => { try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries([...saved].map(el => [el.id, el.value])))) } catch (_) {} })
+  form.addEventListener('submit', e => {
+    e.preventDefault()
+    const bad = fields.filter(el => !check(el, true))
+    if (bad.length) { bad[0].focus(); return }
+    const f = Object.fromEntries(new FormData(form))
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(makeText(f).trim())}`, '_blank', 'noopener')
+    try { localStorage.removeItem(KEY) } catch (_) {}
+  })
 }
-Object.keys(RULES).forEach(id => {
-  $(id).addEventListener('blur', () => { touched.add(id); checkField(id, true) })
-  $(id).addEventListener('input', () => { if ($(id).getAttribute('aria-invalid')) checkField(id, false) })
-})
-// borrador: se guarda en este navegador y se recupera al volver
-const DRAFT = 'torre-sm-visita'
-try { const d = JSON.parse(localStorage.getItem(DRAFT) || 'null'); if (d) { ['fNombre', 'fTel', 'fMsg'].forEach(id => { if (d[id]) $(id).value = d[id] }); if (d.piso) $('formFloor').value = d.piso } } catch (_) {}
-form.addEventListener('input', () => { try { localStorage.setItem(DRAFT, JSON.stringify({ fNombre: $('fNombre').value, fTel: $('fTel').value, fMsg: $('fMsg').value, piso: $('formFloor').value })) } catch (_) {} })
-form.addEventListener('submit', e => {
-  e.preventDefault()
-  const bad = Object.keys(RULES).filter(id => !checkField(id, true))
-  if (bad.length) { $(bad[0]).focus(); return }
-  const f = new FormData(form)
-  const txt = `Hola, soy ${f.get('nombre')} (${f.get('tel')}). Quiero agendar una visita a ${PROJECT}, me interesa el piso ${f.get('piso')}. ${f.get('msg') || ''}`
-  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt.trim())}`, '_blank', 'noopener')
-  try { localStorage.removeItem(DRAFT) } catch (_) {}
-})
+bindLead($('heroForm'), f => `Hola, soy ${f.nombre} (${f.tel}). Mi correo es ${f.correo}. Quiero recibir información de ${PROJECT}. Mi presupuesto de inversión: ${f.presupuesto}.`)
+bindLead($('contactForm'), f => `Hola, soy ${f.nombre} (${f.tel}). Mi correo es ${f.correo}. Quiero agendar una visita a ${PROJECT}, me interesa el piso ${f.piso}.`)
+
+// ─── Menú, y sección activa en el encabezado ─────────────────────────────────
 const nav = $('nav')
-// menú en celular
 function setMenuIcon(open) { $('menuBtn').innerHTML = `<svg class="i" aria-hidden="true"><use href="#i-${open ? 'close' : 'menu'}"/></svg>` }
 function toggleMenu(open) { nav.classList.toggle('open', open); $('menuBtn').setAttribute('aria-expanded', open); $('menuBtn').setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú'); setMenuIcon(open); if (!open) $('menuBtn').focus({ preventScroll: true }) }
 $('menuBtn').addEventListener('click', () => toggleMenu(!nav.classList.contains('open')))
 $('navLinks').addEventListener('click', e => { if (e.target.closest('a') && nav.classList.contains('open')) { nav.classList.remove('open'); $('menuBtn').setAttribute('aria-expanded', false); setMenuIcon(false); $('menuBtn').setAttribute('aria-label', 'Abrir menú') } })
-window.addEventListener('scroll', () => nav.classList.toggle('solid', window.scrollY > 40), { passive: true })
+// en celular el botón flotante de WhatsApp se oculta mientras la torre está en pantalla (taparía sus botones)
+if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => document.body.classList.toggle('ex-on', e.isIntersecting), { threshold: 0.15 }).observe(hero)
+const spy = { top: 'top', proyecto: 'proyecto', datos: 'proyecto', amenidades: 'amenidades', ubicacion: 'amenidades', paraiso: 'amenidades', apartamentos: 'apartamentos', simulador: 'simulador', contacto: 'contacto' }
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return
+    const id = spy[en.target.id]
+    $('navLinks').querySelectorAll('a').forEach(a => { const on = a.getAttribute('href') === '#' + id; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current') })
+  }), { rootMargin: '-45% 0px -50% 0px' })
+  Object.keys(spy).forEach(id => { const el = $(id); if (el) io.observe(el) })
+}
 
 // ─── Día / noche ────────────────────────────────────────────────────────────
 let isDay = false

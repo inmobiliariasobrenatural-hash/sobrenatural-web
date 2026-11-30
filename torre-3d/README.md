@@ -2,12 +2,15 @@
 
 Página aparte, sin relación con el sitio en React. Son solo archivos estáticos (HTML, CSS, JS e imágenes): no hace falta `npm` ni compilar.
 
-## Cómo funciona
-1. Foto de la torre de noche (`img/torre.jpg`) con los 18 pisos dibujados encima como zonas interactivas (SVG).
-2. Al pasar el cursor o tocar un piso aparece su ficha; al hacer clic, la torre hace zoom a la maqueta amoblada de su tipología.
-3. Los puntos sobre la maqueta abren la foto de cada ambiente.
+## Cómo está armada la página
+Diseño tipo "marina" (arena, mar y azul marino), con la marca de Grupo Sobrenatural:
+1. **Inicio:** foto de la torre + formulario de registro (nombre, celular, correo, presupuesto).
+2. **Proyecto**, **datos clave**, **amenidades**, **ubicación** y **Santa Marta**.
+3. **Apartamentos:** pestañas por tipología (A, B y penthouse), la **torre interactiva** (el piso se vuelve maqueta amoblada, con puntos que abren la foto de cada ambiente) y el recorrido por ambientes.
+4. **Simulador de pagos** y **contacto** (formulario, datos de la inmobiliaria y créditos).
+Los formularios no tienen servidor: validan los datos y abren WhatsApp con el mensaje armado.
 
-Las imágenes en `img/` son ilustrativas, generadas con IA (Magnific). Si el proyecto tiene renders reales, reemplázalas con el mismo nombre.
+Las imágenes de `img/` son ilustrativas, generadas con IA. Si el proyecto tiene renders reales, reemplázalas con el mismo nombre.
 
 ## Maqueta con efecto 3D
 En computador, la foto de la maqueta se inclina en perspectiva siguiendo el mouse (máximo 7°) y los puntos de los ambientes flotan un poco por encima, para dar sensación de maqueta física. En celular y con "reducir movimiento" activado se queda quieta.
@@ -38,9 +41,15 @@ Sube la carpeta `torre-3d/` completa a `public_html/torre-3d/`.
 Enlace directo a un piso: `.../torre-3d/?piso=12`
 
 ## Qué editar (inicio de `app.js`)
-- `WHATSAPP`, `PROJECT`, `N_FLOORS`
+- `WHATSAPP`, `PROJECT`, `N_FLOORS`, `BUDGETS` (opciones del formulario de presupuesto)
 - `TYPES`: área, habitaciones, baños, precio base, descripción e imagen de la maqueta
 - `ROOMS`: ambientes de cada maqueta (nombre, foto y posición del punto)
 - `SOLD` / `HOLD`: pisos vendidos o reservados por defecto (si usas el panel, manda el panel)
 - `VISTAS`: qué foto de vista corresponde a cada rango de pisos
 - `XS`, `TOP`, `BOT`: calibración de los pisos sobre la foto; ajústalos si cambias `torre.jpg`
+
+## Pendientes antes de publicar
+- Cambiar la clave en `estado.php`.
+- Poner los datos reales del proyecto: nombre, precios, áreas, entrega, sector exacto (el texto de "Ubicación" es genérico).
+- Agregar el enlace a la política de tratamiento de datos junto a la casilla de los formularios.
+- Reemplazar las imágenes ilustrativas por renders reales, si existen.
