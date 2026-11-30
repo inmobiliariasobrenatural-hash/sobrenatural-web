@@ -6,5 +6,7 @@ Para verla: entra a la carpeta y haz doble clic en ABRIR-PAGINA.bat.
 v7-oscuro          La versión oscura original: torre de noche en pantalla completa,
                    fichas de piso, maqueta con inclinación, iconos SVG propios.
 v8-estilo-marina   El rediseño con arena, mar y azul marino (inicio con formulario).
+v9-torre-primero   La torre a pantalla completa con letra serif Cormorant, cifras, tarjetas,
+                   carrusel de ambientes y contacto centrado.
 
 La versión de trabajo actual está en la carpeta torre-3d.

@@ -1,0 +1,3 @@
+Iconos de Torre Sierra Mar (SVG de línea, 24x24).
+Toman el color del texto (stroke=currentColor): abre el archivo y cambia stroke="currentColor" por un color si lo usas fuera de la pagina.
+favicon.svg (en la carpeta de arriba) es el icono de la pestaña del navegador.

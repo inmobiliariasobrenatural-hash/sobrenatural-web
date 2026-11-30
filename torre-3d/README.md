@@ -3,14 +3,13 @@
 Página aparte, sin relación con el sitio en React. Son solo archivos estáticos (HTML, CSS, JS e imágenes): no hace falta `npm` ni compilar.
 
 ## Cómo está armada la página
-La torre va primero, a pantalla completa:
-1. **La torre:** foto de la torre con los 18 pisos interactivos. Al elegir uno, el piso se vuelve la maqueta amoblada, con puntos que abren la foto de cada ambiente. Botones para ver la torre de día o de noche.
-2. **Cifras**, **proyecto** (texto + fotos superpuestas) y **apartamentos** (tres tarjetas por tipología, con botón "Ver en la torre").
-3. **Ambientes** (carrusel horizontal), **amenidades** (tarjetas sobre foto) y **ubicación** (panorámica + lugares cercanos).
-4. **Simulador de pagos** y **contacto** (WhatsApp, correo y formulario).
-Los formularios no tienen servidor: validan los datos y abren WhatsApp con el mensaje armado.
+Mismo orden y componentes del diseño oscuro original, con fondo marino (mar, arena y azul marino) y el logo claro:
+1. **La torre** a pantalla completa, con los 18 pisos interactivos: al elegir uno, el piso se vuelve la maqueta amoblada, con puntos que abren la foto de cada ambiente. Torre de día o de noche.
+2. **Proyecto**, **apartamentos** (tres tarjetas), **interiores** (galería), **penthouse** y **amenidades**.
+3. **Simulador de pagos** y **visita** (formulario con aceptación de datos que abre WhatsApp).
+4. **Pie de página** con contacto, redes, aviso legal y botón flotante de WhatsApp.
 
-Las versiones anteriores del diseño están guardadas en `../versiones-guardadas/` (v7 oscura y v8 estilo marina).
+Las versiones anteriores del diseño están en `../versiones-guardadas/` (v7 oscura, v8 estilo marina, v9 torre primero).
 
 Las imágenes de `img/` son ilustrativas, generadas con IA. Si el proyecto tiene renders reales, reemplázalas con el mismo nombre.
 

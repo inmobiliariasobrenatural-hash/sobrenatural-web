@@ -59,7 +59,7 @@ const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches
 const isMobile = () => window.matchMedia('(max-width: 640px)').matches
 
 // ─── TORRE: polígonos de pisos ──────────────────────────────────────────────
-const hero = $('explorer'), stage = $('stage'), svg = $('floorsSvg')
+const hero = document.querySelector('.hero'), stage = $('stage'), svg = $('floorsSvg')
 const NS = 'http://www.w3.org/2000/svg'
 const lineAt = k => XS.map((x, i) => [x, TOP[i] + (BOT[i] - TOP[i]) * k])
 const fmt = pts => pts.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')
@@ -117,7 +117,7 @@ function placeCard() {
   let [x, sy] = toScreen(XS[2] + 18, y)
   if (x + cw > W - 64) x = toScreen(XS[0] - 18, y)[0] - cw
   card.style.left = Math.max(12, Math.min(x, W - cw - 12)) + 'px'
-  card.style.top = Math.max(84, Math.min(sy - ch / 2, H - ch - 12)) + 'px'
+  card.style.top = Math.max(72, Math.min(sy - ch / 2, H - ch - 12)) + 'px'
 }
 
 svg.addEventListener('mouseover', e => {
@@ -174,8 +174,7 @@ let opener = null, openToken = 0, lastFloor = 8
 async function openFloor(n) {
   if (busy || current) return
   opener = document.activeElement
-  { const r = hero.getBoundingClientRect()
-    if (Math.abs(r.top) > 8) { hero.scrollIntoView({ behavior: 'smooth', block: 'start' }); await wait(700) } }
+  if (window.scrollY > 10) { window.scrollTo({ top: 0, behavior: 'smooth' }); await wait(650) }
   const token = ++openToken
   busy = true; setHover(n); card.classList.remove('show'); lastFloor = n; $('formFloor').value = n
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -330,100 +329,68 @@ function stepFloor(d) { const n = Math.min(N_FLOORS, Math.max(1, (hovered || las
 $('fcUp').addEventListener('click', () => stepFloor(1))
 $('fcDown').addEventListener('click', () => stepFloor(-1))
 
-// ─── Enlaces de WhatsApp (un solo número, definido arriba) ───────────────────
-document.querySelectorAll('[data-wa]').forEach(a => {
-  a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(a.dataset.wa)}`
-  a.target = '_blank'; a.rel = 'noopener'
-})
-
-// ─── Cifras del proyecto ─────────────────────────────────────────────────────
-$('statAreas').textContent = `${TYPES.A.area}–${TYPES.PH.area} m²`
-$('badgePrice').textContent = money(TYPES.A.base)
-
-// ─── Apartamentos: una tarjeta por tipología ─────────────────────────────────
-const svgI = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`
+// ─── Secciones ──────────────────────────────────────────────────────────────
 Object.entries(TYPES).forEach(([k, t]) => {
   const rep = k === 'A' ? 8 : k === 'B' ? 15 : 18
-  const pisos = t.floors[0] === t.floors[1] ? `Piso ${t.floors[0]}` : `Pisos ${t.floors[0]} al ${t.floors[1]}`
-  const el = document.createElement('article'); el.className = 'card'
-  el.innerHTML = `<div class="card-img"><img src="${t.img}" alt="Maqueta amoblada, ${t.label}" loading="lazy" /></div>
-    <div class="card-body">
-      <h3>${k === 'PH' ? 'Penthouse' : 'Apto tipo ' + k} · ${t.area} m²</h3>
-      <ul class="meta"><li>${svgI('bed')}${t.beds} habitaciones</li><li>${svgI('bath')}${t.baths} baños</li><li>${svgI('lobby')}${pisos}</li></ul>
-      <p class="d">${t.desc}</p>
-      <p class="price">Desde ${money(t.base)}</p>
-      <div class="actions"><button class="btn btn-navy btn-sm" data-open-floor="${rep}">Ver en la torre</button><a class="btn btn-sm btn-ghost-dark" href="#simulador">Simular pagos</a></div>
-    </div>`
-  $('typeCards').appendChild(el)
+  const el = document.createElement('article'); el.className = 'type'
+  const pisos = t.floors[0] === t.floors[1] ? `Piso ${t.floors[0]}` : `Pisos ${t.floors[0]}–${t.floors[1]}`
+  el.innerHTML = `<div class="type-img"><img src="${t.img}" alt="Maqueta amoblada ${t.label}" loading="lazy" /></div>
+    <div class="type-body"><span class="meta">${pisos} · ${t.area} m² · ${t.beds} hab · ${t.baths} baños</span>
+    <h3>${t.label}</h3><p>${t.desc}</p>
+    <div class="row"><span class="price">Desde ${money(t.base)}</span><button class="btn btn-dark btn-sm" data-open-floor="${rep}">Ver maqueta</button></div></div>`
+  $('types').appendChild(el)
 })
-document.addEventListener('click', e => { const b = e.target.closest('[data-open-floor]'); if (b) { e.preventDefault(); openFloor(+b.dataset.openFloor) } })
+;[['sala', 'Sala y comedor', 'wide'], ['cocina', 'Cocina'], ['alcoba', 'Alcoba principal'], ['bano', 'Baño principal'], ['balcon', 'Balcón'], ['estudio', 'Estudio']]
+  .forEach(([f, cap, cls]) => {
+    const fig = document.createElement('figure'); if (cls) fig.className = cls
+    fig.innerHTML = `<img src="img/${f}.jpg" alt="${cap}" loading="lazy" /><figcaption>${cap}</figcaption>`
+    $('gallery').appendChild(fig)
+  })
+document.addEventListener('click', e => { const b = e.target.closest('[data-open-floor]'); if (b) openFloor(+b.dataset.openFloor) })
 
-// ─── Ambientes: carrusel horizontal con botones y teclado ────────────────────
-const AMBIENTES = [['sala', 'Sala y comedor'], ['comedor', 'Comedor'], ['cocina', 'Cocina'], ['alcoba', 'Alcoba principal'], ['bano', 'Baño principal'], ['balcon', 'Balcón'], ['estudio', 'Estudio'], ['terraza', 'Terraza y piscina']]
-AMBIENTES.forEach(([f, name]) => {
-  const fig = document.createElement('figure'); fig.className = 'rail-card'
-  fig.innerHTML = `<img src="img/${f}.jpg" alt="${name}" loading="lazy" /><figcaption>${name}</figcaption>`
-  $('ambRail').appendChild(fig)
-})
-const railStep = d => $('ambRail').scrollBy({ left: d * Math.min(440, $('ambRail').clientWidth * .85), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
-$('ambPrev').addEventListener('click', () => railStep(-1))
-$('ambNext').addEventListener('click', () => railStep(1))
-$('ambRail').addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); railStep(1) } if (e.key === 'ArrowLeft') { e.preventDefault(); railStep(-1) } })
-
-// ─── Formularios de contacto (validan al salir del campo y envían por WhatsApp) ─
+const form = $('visitForm')
 const RULES = {
-  nombre:  [v => v.trim().length >= 2, 'Escribe tu nombre para que el asesor sepa a quién llamar.'],
-  tel:     [v => v.replace(/\D/g, '').length >= 7, 'Escribe un número de al menos 7 dígitos, por ejemplo 300 123 4567.'],
-  correo:  [v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()), 'Escribe un correo como nombre@dominio.com.'],
-  consent: [(v, el) => el.checked, 'Marca la casilla para que podamos contactarte.'],
+  fNombre: [v => v.trim().length >= 2, 'Escribe tu nombre para que el asesor sepa a quién llamar.'],
+  fTel: [v => v.replace(/\D/g, '').length >= 7, 'Escribe un número de al menos 7 dígitos, por ejemplo 300 123 4567.'],
+  fOk: [(v, el) => el.checked, 'Marca la casilla para que podamos contactarte.'],
 }
-function bindLead(form, makeText) {
-  const fields = [...form.querySelectorAll('[data-rule]')]
-  const check = (el, show) => {
-    const [ok, msg] = RULES[el.dataset.rule], good = ok(el.value, el), err = $(el.id + '-err')
-    if (show && !good) { el.setAttribute('aria-invalid', 'true'); err.textContent = msg }
-    else { el.removeAttribute('aria-invalid'); err.textContent = '' }
-    return good
-  }
-  fields.forEach(el => {
-    const consent = el.dataset.rule === 'consent'
-    el.addEventListener(consent ? 'change' : 'blur', () => { if (!consent || el.getAttribute('aria-invalid')) check(el, !consent) })
-    el.addEventListener('input', () => { if (el.getAttribute('aria-invalid')) check(el, false) })
-  })
-  // borrador: se guarda en este navegador y se recupera al volver (nunca el consentimiento)
-  const KEY = 'torre-sm-' + form.id, saved = form.querySelectorAll('input:not([type=checkbox]), select, textarea')
-  try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) saved.forEach(el => { if (d[el.id]) el.value = d[el.id] }) } catch (_) {}
-  form.addEventListener('input', () => { try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries([...saved].map(el => [el.id, el.value])))) } catch (_) {} })
-  form.addEventListener('submit', e => {
-    e.preventDefault()
-    const bad = fields.filter(el => !check(el, true))
-    if (bad.length) { bad[0].focus(); return }
-    const f = Object.fromEntries(new FormData(form))
-    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(makeText(f).trim())}`, '_blank', 'noopener')
-    try { localStorage.removeItem(KEY) } catch (_) {}
-  })
+const touched = new Set()
+function checkField(id, show) {
+  const el = $(id), [ok, msg] = RULES[id], good = ok(el.value, el), err = $(id.replace('f', 'e'))
+  if (show && !good) { el.setAttribute('aria-invalid', 'true'); err.textContent = msg }
+  else { el.removeAttribute('aria-invalid'); err.textContent = '' }
+  return good
 }
-bindLead($('contactForm'), f => `Hola, soy ${f.nombre} (${f.tel}). Mi correo es ${f.correo}. Quiero agendar una visita a ${PROJECT}, me interesa el piso ${f.piso}.`)
-
-// ─── Menú, y sección activa en el encabezado ─────────────────────────────────
+Object.keys(RULES).forEach(id => {
+  if (id === 'fOk') { $(id).addEventListener('change', () => { if ($(id).getAttribute('aria-invalid')) checkField(id, false) }); return }
+  $(id).addEventListener('blur', () => { touched.add(id); checkField(id, true) })
+  $(id).addEventListener('input', () => { if ($(id).getAttribute('aria-invalid')) checkField(id, false) })
+})
+// borrador: se guarda en este navegador y se recupera al volver
+const DRAFT = 'torre-sm-visita'
+try { const d = JSON.parse(localStorage.getItem(DRAFT) || 'null'); if (d) { ['fNombre', 'fTel', 'fMsg'].forEach(id => { if (d[id]) $(id).value = d[id] }); if (d.piso) $('formFloor').value = d.piso } } catch (_) {}
+form.addEventListener('input', () => { try { localStorage.setItem(DRAFT, JSON.stringify({ fNombre: $('fNombre').value, fTel: $('fTel').value, fMsg: $('fMsg').value, piso: $('formFloor').value })) } catch (_) {} })
+form.addEventListener('submit', e => {
+  e.preventDefault()
+  const bad = Object.keys(RULES).filter(id => !checkField(id, true))
+  if (bad.length) { $(bad[0]).focus(); return }
+  const f = new FormData(form)
+  const txt = `Hola, soy ${f.get('nombre')} (${f.get('tel')}). Quiero agendar una visita a ${PROJECT}, me interesa el piso ${f.get('piso')}. ${f.get('msg') || ''}`
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt.trim())}`, '_blank', 'noopener')
+  try { localStorage.removeItem(DRAFT) } catch (_) {}
+})
 const nav = $('nav')
-window.addEventListener('scroll', () => nav.classList.toggle('solid', window.scrollY > 40), { passive: true })
-nav.classList.toggle('solid', window.scrollY > 40)
+// menú en celular
 function setMenuIcon(open) { $('menuBtn').innerHTML = `<svg class="i" aria-hidden="true"><use href="#i-${open ? 'close' : 'menu'}"/></svg>` }
 function toggleMenu(open) { nav.classList.toggle('open', open); $('menuBtn').setAttribute('aria-expanded', open); $('menuBtn').setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú'); setMenuIcon(open); if (!open) $('menuBtn').focus({ preventScroll: true }) }
 $('menuBtn').addEventListener('click', () => toggleMenu(!nav.classList.contains('open')))
 $('navLinks').addEventListener('click', e => { if (e.target.closest('a') && nav.classList.contains('open')) { nav.classList.remove('open'); $('menuBtn').setAttribute('aria-expanded', false); setMenuIcon(false); $('menuBtn').setAttribute('aria-label', 'Abrir menú') } })
-// en celular el botón flotante de WhatsApp se oculta mientras la torre está en pantalla (taparía sus botones)
+window.addEventListener('scroll', () => nav.classList.toggle('solid', window.scrollY > 40), { passive: true })
+
+// ─── Enlaces de WhatsApp y botón flotante ───────────────────────────────────
+document.querySelectorAll('[data-wa]').forEach(a => { a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(a.dataset.wa)}`; a.target = '_blank'; a.rel = 'noopener' })
+// en celular se oculta mientras la torre está en pantalla (taparía sus botones)
 if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => document.body.classList.toggle('ex-on', e.isIntersecting), { threshold: 0.15 }).observe(hero)
-const spy = { explorer: 'explorer', proyecto: 'proyecto', apartamentos: 'apartamentos', ambientes: 'ambientes', amenidades: 'amenidades', ubicacion: 'ubicacion', simulador: 'simulador', contacto: 'simulador' }
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver(es => es.forEach(en => {
-    if (!en.isIntersecting) return
-    const id = spy[en.target.id]
-    $('navLinks').querySelectorAll('a').forEach(a => { const on = a.getAttribute('href') === '#' + id; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current') })
-  }), { rootMargin: '-45% 0px -50% 0px' })
-  Object.keys(spy).forEach(id => { const el = $(id); if (el) io.observe(el) })
-}
 
 // ─── Día / noche ────────────────────────────────────────────────────────────
 let isDay = false
