@@ -240,54 +240,55 @@
   </section>
 
   <!-- ══════════════ VISITA ══════════════ -->
-  <section class="sec light alt" id="visita">
-    <div class="wrap two">
-      <div>
-        <p class="eyebrow dark">Sala de ventas</p>
-        <h2 class="display">Agenda una <em>visita</em> al apartamento modelo.</h2>
-        <p class="lead">Un asesor de Grupo Sobrenatural te acompaña en el recorrido y te explica planes de pago desde planos.</p>
+  <section class="sec dark wave-top contact-sec" id="visita">
+    <div class="wrap">
+      <h2 class="display center">¡Contáctanos ahora y haz tu mejor <em>inversión</em>!</h2>
+      <div class="c-grid">
+        <ul class="c-list">
+          <li><svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg><a data-wa="Hola, quiero información de Torre Sierra Mar.">+57 300 499 4252</a></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:inmobiliariasobrenatural@gmail.com">inmobiliariasobrenatural@gmail.com</a></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span>Oficinas: Calle 4 #11-03 Local 3, Comuna 3, Santa Marta</span></li>
+        </ul>
+        <form class="cform" id="visitForm" novalidate>
+          <div class="cf-row">
+            <label for="fNombre">Nombre
+              <input id="fNombre" name="nombre" autocomplete="name" aria-describedby="eNombre" />
+              <span class="err" id="eNombre" aria-live="polite"></span>
+            </label>
+            <label for="fTel">Celular
+              <input id="fTel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="300 123 4567" aria-describedby="eTel" />
+              <span class="err" id="eTel" aria-live="polite"></span>
+            </label>
+          </div>
+          <label for="fCorreo">Correo
+            <input id="fCorreo" name="correo" type="email" autocomplete="email" aria-describedby="eCorreo" />
+            <span class="err" id="eCorreo" aria-live="polite"></span>
+          </label>
+          <label for="formFloor">Piso de interés
+            <select name="piso" id="formFloor"></select>
+          </label>
+          <div class="consent">
+            <label class="check" for="fOk"><input type="checkbox" id="fOk" name="ok" aria-describedby="eOk" /><span>Acepto el tratamiento de mis datos personales para que me contacten sobre este proyecto.</span></label>
+            <span class="err" id="eOk" aria-live="polite"></span>
+          </div>
+          <button class="btn btn-dark btn-block" type="submit">Enviar por WhatsApp</button>
+        </form>
       </div>
-      <form class="form" id="visitForm" novalidate>
-        <label for="fNombre">Nombre
-          <input id="fNombre" name="nombre" autocomplete="name" aria-describedby="eNombre" />
-          <span class="err" id="eNombre" aria-live="polite"></span>
-        </label>
-        <label for="fTel">Teléfono o WhatsApp
-          <input id="fTel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="300 123 4567" aria-describedby="eTel" />
-          <span class="err" id="eTel" aria-live="polite"></span>
-        </label>
-        <label for="formFloor">Piso de interés
-          <select name="piso" id="formFloor"></select>
-        </label>
-        <label for="fMsg">Mensaje (opcional)<textarea id="fMsg" name="msg" rows="3"></textarea></label>
-        <div class="consent">
-          <label class="check" for="fOk"><input type="checkbox" id="fOk" name="ok" aria-describedby="eOk" /><span>Acepto el tratamiento de mis datos personales para que me contacten sobre este proyecto.</span></label>
-          <span class="err" id="eOk" aria-live="polite"></span>
+      <div class="credits">
+        <div class="credit">
+          <p class="lab">Gerencia de venta</p>
+          <img src="logo-grupo-claro.png" alt="Grupo Sobrenatural" width="220" height="64" loading="lazy" />
         </div>
-        <button class="btn btn-dark btn-block" type="submit">Enviar solicitud por WhatsApp</button>
-      </form>
+        <ul class="social">
+          <li><svg class="i" aria-hidden="true"><use href="#i-instagram"/></svg><a href="https://instagram.com/inmobiliariaensantamarta" target="_blank" rel="noopener">inmobiliariaensantamarta</a></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-facebook"/></svg><a href="https://facebook.com/Inmobiliariaensantamarta" target="_blank" rel="noopener">Inmobiliariaensantamarta</a></li>
+        </ul>
+      </div>
+      <p class="legal">Las imágenes son ilustrativas, generadas por computador, y no comprometen al constructor: texturas, colores, diseños, ambientación y proporciones pueden tener modificaciones. La vista de cada apartamento varía según su ubicación. Áreas y precios sujetos a cambio sin previo aviso.</p>
     </div>
   </section>
 
-  <footer class="foot">
-    <div class="wrap foot-in">
-      <div class="foot-brand">
-        <img src="logo-grupo-claro.png" alt="Grupo Sobrenatural" width="200" height="58" loading="lazy" />
-        <p>Gerencia de venta</p>
-      </div>
-      <ul class="foot-list">
-        <li><svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg><a data-wa="Hola, quiero información de Torre Sierra Mar.">+57 300 499 4252</a></li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:inmobiliariasobrenatural@gmail.com">inmobiliariasobrenatural@gmail.com</a></li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span>Calle 4 #11-03 Local 3, Comuna 3, Santa Marta</span></li>
-      </ul>
-      <ul class="foot-list">
-        <li><svg class="i" aria-hidden="true"><use href="#i-instagram"/></svg><a href="https://instagram.com/inmobiliariaensantamarta" target="_blank" rel="noopener">inmobiliariaensantamarta</a></li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-facebook"/></svg><a href="https://facebook.com/Inmobiliariaensantamarta" target="_blank" rel="noopener">Inmobiliariaensantamarta</a></li>
-      </ul>
-    </div>
-    <p class="legal">Las imágenes son ilustrativas, generadas por computador, y no comprometen al constructor: texturas, colores, diseños, ambientación y proporciones pueden tener modificaciones. La vista de cada apartamento varía según su ubicación. Áreas y precios sujetos a cambio sin previo aviso.</p>
-    <p class="copy">© 2026 Grupo Sobrenatural® Inmobiliaria · NIT 901831951-3 · Santa Marta, Magdalena, Colombia</p>
-  </footer>
+  <footer class="foot-bar">© 2026 Grupo Sobrenatural® Inmobiliaria · NIT 901831951-3 · Santa Marta, Magdalena, Colombia</footer>
 
   <a class="wa-float" data-wa="Hola, quiero información de Torre Sierra Mar." aria-label="Chatear por WhatsApp"><span class="wa-btn"><svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg></span></a>
 

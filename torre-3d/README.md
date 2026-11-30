@@ -6,7 +6,7 @@ Página aparte, sin relación con el sitio en React. Son solo archivos estático
 Mismo orden y componentes del diseño oscuro original, con fondo marino (mar, arena y azul marino) y el logo claro:
 1. **La torre** a pantalla completa, con los 18 pisos interactivos: al elegir uno, el piso se vuelve la maqueta amoblada, con puntos que abren la foto de cada ambiente. Torre de día o de noche.
 2. **Proyecto**, **apartamentos** (tres tarjetas), **interiores** (galería), **penthouse** y **amenidades**.
-3. **Simulador de pagos** y **visita** (formulario con aceptación de datos que abre WhatsApp).
+3. **Simulador de pagos** y **cierre de contacto** sobre mar turquesa: datos de la inmobiliaria, formulario (nombre, celular, correo, piso, aceptación de datos) que abre WhatsApp, créditos y redes.
 4. **Pie de página** con contacto, redes, aviso legal y botón flotante de WhatsApp.
 
 Las versiones anteriores del diseño están en `../versiones-guardadas/` (v7 oscura, v8 estilo marina, v9 torre primero).

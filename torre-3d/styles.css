@@ -331,4 +331,34 @@ p{max-width:70ch}
 .wa-btn{width:56px;height:56px;border-radius:50%;background:#25a244;color:#fff;display:grid;place-items:center;box-shadow:0 4px 16px rgba(12,29,74,.35)}
 .wa-btn .i{width:32px;height:32px}
 @media (max-width:767.98px){.foot-in{grid-template-columns:1fr}.ex-on .wa-float{opacity:0;pointer-events:none}}
+
+/* ── Cierre: contacto sobre mar turquesa ── */
+.contact-sec{background-color:var(--sea);background-image:linear-gradient(rgba(18,134,148,.3),rgba(18,134,148,.3)),url(img/mar.jpg);background-size:100% 100%,960px 720px;background-repeat:no-repeat,repeat;padding-bottom:clamp(40px,6vw,72px)}
+.contact-sec .display{max-width:none;margin:0 auto 48px}
+.c-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,5vw,72px);align-items:center}
+.c-list{list-style:none;display:grid;gap:16px;font-size:20px}
+.c-list li{display:flex;gap:16px;align-items:center}
+.c-list .i{width:28px;height:28px;color:#fff;flex:none}
+.c-list a{color:inherit;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+@media (hover:hover){.c-list a:hover,.social a:hover{text-decoration:underline}}
+.cform{display:flex;flex-direction:column;gap:16px}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cform label{display:flex;flex-direction:column;gap:4px;font-size:16px;font-weight:500;color:#fff}
+.cform input:not([type=checkbox]),.cform select{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid transparent;border-radius:4px;padding:12px;min-height:48px;width:100%}
+.cform [aria-invalid="true"]{border-color:#ffb3a7;box-shadow:0 0 0 2px #ffb3a7}
+.cform .err{font-size:14px;font-weight:500;color:#ffd6cf;min-height:0}
+.cform .err:empty{display:none}
+.cform .check{flex-direction:row;align-items:flex-start;gap:12px;font-weight:400;cursor:pointer}
+.cform .check input{width:24px;height:24px;flex:none;accent-color:var(--ink)}
+.credits{display:flex;flex-wrap:wrap;gap:24px 64px;justify-content:space-between;align-items:center;margin-top:56px}
+.credit{display:grid;gap:12px}
+.credit .lab{font-family:var(--mono);font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#fff}
+.credit img{width:min(220px,60vw);height:auto}
+.social{list-style:none;display:grid;gap:12px;font-size:20px}
+.social li{display:flex;gap:16px;align-items:center}
+.social .i{width:28px;height:28px;color:#fff}
+.social a{color:inherit;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.contact-sec .legal{width:auto;margin:40px auto 0;text-align:center;color:rgba(255,255,255,.88)}
+.foot-bar{background:#08425a;color:rgba(255,255,255,.9);text-align:center;font-size:14px;padding:16px}
+@media (max-width:767.98px){.c-grid,.cf-row{grid-template-columns:1fr}.credits{flex-direction:column;align-items:flex-start}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.pin{opacity:1;transform:translate(-22px,-50%)}}

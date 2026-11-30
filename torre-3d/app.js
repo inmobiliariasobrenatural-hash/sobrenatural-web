@@ -352,6 +352,7 @@ const form = $('visitForm')
 const RULES = {
   fNombre: [v => v.trim().length >= 2, 'Escribe tu nombre para que el asesor sepa a quién llamar.'],
   fTel: [v => v.replace(/\D/g, '').length >= 7, 'Escribe un número de al menos 7 dígitos, por ejemplo 300 123 4567.'],
+  fCorreo: [v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()), 'Escribe un correo como nombre@dominio.com.'],
   fOk: [(v, el) => el.checked, 'Marca la casilla para que podamos contactarte.'],
 }
 const touched = new Set()
@@ -368,14 +369,14 @@ Object.keys(RULES).forEach(id => {
 })
 // borrador: se guarda en este navegador y se recupera al volver
 const DRAFT = 'torre-sm-visita'
-try { const d = JSON.parse(localStorage.getItem(DRAFT) || 'null'); if (d) { ['fNombre', 'fTel', 'fMsg'].forEach(id => { if (d[id]) $(id).value = d[id] }); if (d.piso) $('formFloor').value = d.piso } } catch (_) {}
-form.addEventListener('input', () => { try { localStorage.setItem(DRAFT, JSON.stringify({ fNombre: $('fNombre').value, fTel: $('fTel').value, fMsg: $('fMsg').value, piso: $('formFloor').value })) } catch (_) {} })
+try { const d = JSON.parse(localStorage.getItem(DRAFT) || 'null'); if (d) { ['fNombre', 'fTel', 'fCorreo'].forEach(id => { if (d[id]) $(id).value = d[id] }); if (d.piso) $('formFloor').value = d.piso } } catch (_) {}
+form.addEventListener('input', () => { try { localStorage.setItem(DRAFT, JSON.stringify({ fNombre: $('fNombre').value, fTel: $('fTel').value, fCorreo: $('fCorreo').value, piso: $('formFloor').value })) } catch (_) {} })
 form.addEventListener('submit', e => {
   e.preventDefault()
   const bad = Object.keys(RULES).filter(id => !checkField(id, true))
   if (bad.length) { $(bad[0]).focus(); return }
   const f = new FormData(form)
-  const txt = `Hola, soy ${f.get('nombre')} (${f.get('tel')}). Quiero agendar una visita a ${PROJECT}, me interesa el piso ${f.get('piso')}. ${f.get('msg') || ''}`
+  const txt = `Hola, soy ${f.get('nombre')} (${f.get('tel')}). Mi correo es ${f.get('correo')}. Quiero agendar una visita a ${PROJECT}, me interesa el piso ${f.get('piso')}.`
   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt.trim())}`, '_blank', 'noopener')
   try { localStorage.removeItem(DRAFT) } catch (_) {}
 })
